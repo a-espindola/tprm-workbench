@@ -4,7 +4,7 @@
 << /Type /Catalog /Pages 2 0 R >>
 endobj
 2 0 obj
-<< /Type /Pages /Kids [6 0 R 8 0 R 10 0 R] /Count 3 >>
+<< /Type /Pages /Kids [6 0 R 8 0 R 10 0 R 12 0 R] /Count 4 >>
 endobj
 3 0 obj
 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
@@ -13,15 +13,15 @@ endobj
 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
 endobj
 5 0 obj
-<< /Length 10439 >>
+<< /Length 11634 >>
 stream
 BT /F2 20 Tf 0.098 0.098 0.098 rg 48.00 722.00 Td (Third-Party Risk Executive Summary) Tj ET
-BT /F1 8 Tf 0.373 0.400 0.439 rg 48.00 708.00 Td (As of Nov 29, 2026  ·  Prepared by Dwight Schrute  ·  TPRM Workbench \(practice data\)  ·  Methods: NIST SP 800-30r1, 800-37r2, 800-53Ar5) Tj ET
+BT /F1 8 Tf 0.373 0.400 0.439 rg 48.00 708.00 Td (As of Dec 3, 2026  ·  Prepared by Dwight Schrute  ·  TPRM Workbench \(practice data\)  ·  Methods: NIST SP 800-30r1, 800-37r2, 800-53Ar5) Tj ET
 BT /F2 12.5 Tf 0.098 0.098 0.098 rg 48.00 684.00 Td (Summary) Tj ET
 0.886 0.898 0.918 RG 0.9 w 48.00 678.00 m 564.00 678.00 l S
 0.933 0.961 0.992 rg 48.00 563.00 516.00 105.00 re f
 0.145 0.490 0.878 rg 48.00 563.00 3.00 105.00 re f
-BT /F1 9.5 Tf 0.098 0.098 0.098 rg 62.00 652.00 Td (As of Nov 29, 2026, the program covers 15 active vendors, 4 of them Critical tier. 5 vendors carry High or Very High) Tj ET
+BT /F1 9.5 Tf 0.098 0.098 0.098 rg 62.00 652.00 Td (As of Dec 3, 2026, the program covers 15 active vendors, 4 of them Critical tier. 5 vendors carry High or Very High) Tj ET
 BT /F1 9.5 Tf 0.098 0.098 0.098 rg 62.00 639.00 Td (residual risk after controls, compared with 7 before controls \(SP 800-30\). 7 assessments are in progress and 3) Tj ET
 BT /F1 9.5 Tf 0.098 0.098 0.098 rg 62.00 626.00 Td (reassessments are overdue. 14 findings are open, 5 past due. The average vendor rating is 92 \(grade A\), the share) Tj ET
 BT /F1 9.5 Tf 0.098 0.098 0.098 rg 62.00 613.00 Td (of assessed controls satisfied. Program gaps: 1 expired risk exception, 8 expired evidence items, 1 overdue) Tj ET
@@ -52,95 +52,272 @@ BT /F1 7.5 Tf 0.541 0.565 0.600 rg 233.33 441.00 Td (5 past due \(POA&M\)) Tj ET
 BT /F1 8 Tf 0.373 0.400 0.439 rg 408.67 474.00 Td (Average vendor rating) Tj ET
 BT /F2 19 Tf 0.098 0.098 0.098 rg 408.67 453.00 Td (92) Tj ET
 BT /F1 7.5 Tf 0.541 0.565 0.600 rg 408.67 441.00 Td (grade A, controls satisfied) Tj ET
-BT /F2 12.5 Tf 0.098 0.098 0.098 rg 48.00 411.00 Td (Risk appetite \(key risk indicators\)) Tj ET
+BT /F2 12.5 Tf 0.098 0.098 0.098 rg 48.00 411.00 Td (NIST CSF 2.0) Tj ET
 0.886 0.898 0.918 RG 0.9 w 48.00 405.00 m 564.00 405.00 l S
-BT /F2 8 Tf 0.373 0.400 0.439 rg 53.00 386.50 Td (Key risk indicator) Tj ET
-BT /F2 8 Tf 0.373 0.400 0.439 rg 314.01 386.50 Td (Current) Tj ET
-BT /F2 8 Tf 0.373 0.400 0.439 rg 364.58 386.50 Td (Green up to) Tj ET
-BT /F2 8 Tf 0.373 0.400 0.439 rg 430.25 386.50 Td (Amber up to) Tj ET
-BT /F2 8 Tf 0.373 0.400 0.439 rg 486.44 386.50 Td (Status) Tj ET
-0.788 0.808 0.839 RG 0.8 w 48.00 379.95 m 564.00 379.95 l S
-BT /F1 8.5 Tf 0.098 0.098 0.098 rg 53.00 368.45 Td (Critical and High vendors overdue for reassessment) Tj ET
-BT /F1 8.5 Tf 0.098 0.098 0.098 rg 325.27 368.45 Td (22%) Tj ET
-BT /F1 8.5 Tf 0.098 0.098 0.098 rg 397.08 368.45 Td (0%) Tj ET
-BT /F1 8.5 Tf 0.098 0.098 0.098 rg 459.43 368.45 Td (25%) Tj ET
-0.984 0.702 0.082 rg 492.44 371.68 m 492.44 373.34 491.10 374.68 489.44 374.68 c 487.78 374.68 486.44 373.34 486.44 371.68 c 486.44 370.02 487.78 368.68 489.44 368.68 c 491.10 368.68 492.44 370.02 492.44 371.68 c f
-BT /F1 8.5 Tf 0.098 0.098 0.098 rg 495.44 368.45 Td (Approaching) Tj ET
-BT /F1 8.5 Tf 0.098 0.098 0.098 rg 495.44 357.40 Td (limit) Tj ET
-0.886 0.898 0.918 RG 0.6 w 48.00 350.85 m 564.00 350.85 l S
-BT /F1 8.5 Tf 0.098 0.098 0.098 rg 53.00 339.35 Td (Critical vendors more than 30 days overdue) Tj ET
-BT /F1 8.5 Tf 0.098 0.098 0.098 rg 337.55 339.35 Td (1) Tj ET
-BT /F1 8.5 Tf 0.098 0.098 0.098 rg 404.63 339.35 Td (0) Tj ET
-BT /F1 8.5 Tf 0.098 0.098 0.098 rg 471.71 339.35 Td (0) Tj ET
-0.863 0.235 0.239 rg 492.44 342.58 m 492.44 344.24 491.10 345.58 489.44 345.58 c 487.78 345.58 486.44 344.24 486.44 342.58 c 486.44 340.92 487.78 339.58 489.44 339.58 c 491.10 339.58 492.44 340.92 492.44 342.58 c f
-BT /F1 8.5 Tf 0.098 0.098 0.098 rg 495.44 339.35 Td (Outside appetite) Tj ET
-0.886 0.898 0.918 RG 0.6 w 48.00 332.80 m 564.00 332.80 l S
-BT /F1 8.5 Tf 0.098 0.098 0.098 rg 53.00 321.30 Td (Findings past their due date) Tj ET
-BT /F1 8.5 Tf 0.098 0.098 0.098 rg 337.55 321.30 Td (5) Tj ET
-BT /F1 8.5 Tf 0.098 0.098 0.098 rg 404.63 321.30 Td (0) Tj ET
-BT /F1 8.5 Tf 0.098 0.098 0.098 rg 471.71 321.30 Td (5) Tj ET
-0.984 0.702 0.082 rg 492.44 324.53 m 492.44 326.19 491.10 327.53 489.44 327.53 c 487.78 327.53 486.44 326.19 486.44 324.53 c 486.44 322.87 487.78 321.53 489.44 321.53 c 491.10 321.53 492.44 322.87 492.44 324.53 c f
-BT /F1 8.5 Tf 0.098 0.098 0.098 rg 495.44 321.30 Td (Approaching) Tj ET
-BT /F1 8.5 Tf 0.098 0.098 0.098 rg 495.44 310.25 Td (limit) Tj ET
-0.886 0.898 0.918 RG 0.6 w 48.00 303.70 m 564.00 303.70 l S
-BT /F1 8.5 Tf 0.098 0.098 0.098 rg 53.00 292.20 Td (Evidence items expired) Tj ET
-BT /F1 8.5 Tf 0.098 0.098 0.098 rg 325.27 292.20 Td (23%) Tj ET
-BT /F1 8.5 Tf 0.098 0.098 0.098 rg 392.35 292.20 Td (10%) Tj ET
-BT /F1 8.5 Tf 0.098 0.098 0.098 rg 459.43 292.20 Td (25%) Tj ET
-0.984 0.702 0.082 rg 492.44 295.43 m 492.44 297.09 491.10 298.43 489.44 298.43 c 487.78 298.43 486.44 297.09 486.44 295.43 c 486.44 293.77 487.78 292.43 489.44 292.43 c 491.10 292.43 492.44 293.77 492.44 295.43 c f
-BT /F1 8.5 Tf 0.098 0.098 0.098 rg 495.44 292.20 Td (Approaching) Tj ET
-BT /F1 8.5 Tf 0.098 0.098 0.098 rg 495.44 281.15 Td (limit) Tj ET
-0.886 0.898 0.918 RG 0.6 w 48.00 274.60 m 564.00 274.60 l S
-BT /F1 8.5 Tf 0.098 0.098 0.098 rg 53.00 263.10 Td (Expired risk exceptions) Tj ET
-BT /F1 8.5 Tf 0.098 0.098 0.098 rg 337.55 263.10 Td (1) Tj ET
-BT /F1 8.5 Tf 0.098 0.098 0.098 rg 404.63 263.10 Td (0) Tj ET
-BT /F1 8.5 Tf 0.098 0.098 0.098 rg 471.71 263.10 Td (0) Tj ET
-0.863 0.235 0.239 rg 492.44 266.33 m 492.44 267.99 491.10 269.33 489.44 269.33 c 487.78 269.33 486.44 267.99 486.44 266.33 c 486.44 264.67 487.78 263.33 489.44 263.33 c 491.10 263.33 492.44 264.67 492.44 266.33 c f
-BT /F1 8.5 Tf 0.098 0.098 0.098 rg 495.44 263.10 Td (Outside appetite) Tj ET
-0.886 0.898 0.918 RG 0.6 w 48.00 256.55 m 564.00 256.55 l S
-BT /F1 8.5 Tf 0.098 0.098 0.098 rg 53.00 245.05 Td (Vendors with High or Very High residual risk) Tj ET
-BT /F1 8.5 Tf 0.098 0.098 0.098 rg 325.27 245.05 Td (33%) Tj ET
-BT /F1 8.5 Tf 0.098 0.098 0.098 rg 392.35 245.05 Td (20%) Tj ET
-BT /F1 8.5 Tf 0.098 0.098 0.098 rg 459.43 245.05 Td (35%) Tj ET
-0.984 0.702 0.082 rg 492.44 248.28 m 492.44 249.94 491.10 251.28 489.44 251.28 c 487.78 251.28 486.44 249.94 486.44 248.28 c 486.44 246.62 487.78 245.28 489.44 245.28 c 491.10 245.28 492.44 246.62 492.44 248.28 c f
-BT /F1 8.5 Tf 0.098 0.098 0.098 rg 495.44 245.05 Td (Approaching) Tj ET
-BT /F1 8.5 Tf 0.098 0.098 0.098 rg 495.44 234.00 Td (limit) Tj ET
-0.886 0.898 0.918 RG 0.6 w 48.00 227.45 m 564.00 227.45 l S
-BT /F1 8.5 Tf 0.098 0.098 0.098 rg 53.00 215.95 Td (Average questionnaire cycle time, last 12 months) Tj ET
-BT /F1 8.5 Tf 0.098 0.098 0.098 rg 312.51 215.95 Td (44 days) Tj ET
-BT /F1 8.5 Tf 0.098 0.098 0.098 rg 379.59 215.95 Td (30 days) Tj ET
-BT /F1 8.5 Tf 0.098 0.098 0.098 rg 446.67 215.95 Td (45 days) Tj ET
-0.984 0.702 0.082 rg 492.44 219.18 m 492.44 220.84 491.10 222.18 489.44 222.18 c 487.78 222.18 486.44 220.84 486.44 219.18 c 486.44 217.52 487.78 216.18 489.44 216.18 c 491.10 216.18 492.44 217.52 492.44 219.18 c f
-BT /F1 8.5 Tf 0.098 0.098 0.098 rg 495.44 215.95 Td (Approaching) Tj ET
-BT /F1 8.5 Tf 0.098 0.098 0.098 rg 495.44 204.90 Td (limit) Tj ET
-0.886 0.898 0.918 RG 0.6 w 48.00 198.35 m 564.00 198.35 l S
-BT /F1 8.5 Tf 0.098 0.098 0.098 rg 53.00 186.85 Td (Agreements missing required clauses) Tj ET
-BT /F1 8.5 Tf 0.098 0.098 0.098 rg 337.55 186.85 Td (5) Tj ET
-BT /F1 8.5 Tf 0.098 0.098 0.098 rg 404.63 186.85 Td (0) Tj ET
-BT /F1 8.5 Tf 0.098 0.098 0.098 rg 471.71 186.85 Td (5) Tj ET
-0.984 0.702 0.082 rg 492.44 190.08 m 492.44 191.74 491.10 193.08 489.44 193.08 c 487.78 193.08 486.44 191.74 486.44 190.08 c 486.44 188.42 487.78 187.08 489.44 187.08 c 491.10 187.08 492.44 188.42 492.44 190.08 c f
-BT /F1 8.5 Tf 0.098 0.098 0.098 rg 495.44 186.85 Td (Approaching) Tj ET
-BT /F1 8.5 Tf 0.098 0.098 0.098 rg 495.44 175.80 Td (limit) Tj ET
-0.886 0.898 0.918 RG 0.6 w 48.00 169.25 m 564.00 169.25 l S
-BT /F1 8.5 Tf 0.098 0.098 0.098 rg 53.00 157.75 Td (Vendor records below 80% complete) Tj ET
-BT /F1 8.5 Tf 0.098 0.098 0.098 rg 330.00 157.75 Td (7%) Tj ET
-BT /F1 8.5 Tf 0.098 0.098 0.098 rg 392.35 157.75 Td (10%) Tj ET
-BT /F1 8.5 Tf 0.098 0.098 0.098 rg 459.43 157.75 Td (25%) Tj ET
-0.039 0.675 0.137 rg 492.44 160.98 m 492.44 162.64 491.10 163.98 489.44 163.98 c 487.78 163.98 486.44 162.64 486.44 160.98 c 486.44 159.32 487.78 157.98 489.44 157.98 c 491.10 157.98 492.44 159.32 492.44 160.98 c f
-BT /F1 8.5 Tf 0.098 0.098 0.098 rg 495.44 157.75 Td (Within appetite) Tj ET
-0.886 0.898 0.918 RG 0.6 w 48.00 151.20 m 564.00 151.20 l S
-BT /F2 12.5 Tf 0.098 0.098 0.098 rg 48.00 130.20 Td (Risk picture) Tj ET
-0.886 0.898 0.918 RG 0.9 w 48.00 124.20 m 564.00 124.20 l S
+BT /F2 8 Tf 0.373 0.400 0.439 rg 53.00 386.50 Td (Function) Tj ET
+BT /F2 8 Tf 0.373 0.400 0.439 rg 172.90 386.50 Td (Average vendor score) Tj ET
+BT /F2 8 Tf 0.373 0.400 0.439 rg 255.68 386.50 Td (Vendors with evidence) Tj ET
+BT /F2 8 Tf 0.373 0.400 0.439 rg 355.05 386.50 Td (Vendors under 50%) Tj ET
+0.788 0.808 0.839 RG 0.8 w 48.00 379.95 m 435.00 379.95 l S
+0.039 0.675 0.137 rg 59.00 371.68 m 59.00 373.34 57.66 374.68 56.00 374.68 c 54.34 374.68 53.00 373.34 53.00 371.68 c 53.00 370.02 54.34 368.68 56.00 368.68 c 57.66 368.68 59.00 370.02 59.00 371.68 c f
+BT /F1 8.5 Tf 0.098 0.098 0.098 rg 62.00 368.45 Td (Govern) Tj ET
+BT /F1 8.5 Tf 0.098 0.098 0.098 rg 238.84 368.45 Td (97%) Tj ET
+BT /F1 8.5 Tf 0.098 0.098 0.098 rg 331.54 368.45 Td (13) Tj ET
+BT /F1 8.5 Tf 0.098 0.098 0.098 rg 425.27 368.45 Td (0) Tj ET
+0.886 0.898 0.918 RG 0.6 w 48.00 361.90 m 435.00 361.90 l S
+0.039 0.675 0.137 rg 59.00 353.63 m 59.00 355.29 57.66 356.63 56.00 356.63 c 54.34 356.63 53.00 355.29 53.00 353.63 c 53.00 351.97 54.34 350.63 56.00 350.63 c 57.66 350.63 59.00 351.97 59.00 353.63 c f
+BT /F1 8.5 Tf 0.098 0.098 0.098 rg 62.00 350.40 Td (Identify) Tj ET
+BT /F1 8.5 Tf 0.098 0.098 0.098 rg 238.84 350.40 Td (92%) Tj ET
+BT /F1 8.5 Tf 0.098 0.098 0.098 rg 331.54 350.40 Td (13) Tj ET
+BT /F1 8.5 Tf 0.098 0.098 0.098 rg 425.27 350.40 Td (0) Tj ET
+0.886 0.898 0.918 RG 0.6 w 48.00 343.85 m 435.00 343.85 l S
+0.039 0.675 0.137 rg 59.00 335.58 m 59.00 337.24 57.66 338.58 56.00 338.58 c 54.34 338.58 53.00 337.24 53.00 335.58 c 53.00 333.92 54.34 332.58 56.00 332.58 c 57.66 332.58 59.00 333.92 59.00 335.58 c f
+BT /F1 8.5 Tf 0.098 0.098 0.098 rg 62.00 332.35 Td (Protect) Tj ET
+BT /F1 8.5 Tf 0.098 0.098 0.098 rg 238.84 332.35 Td (95%) Tj ET
+BT /F1 8.5 Tf 0.098 0.098 0.098 rg 331.54 332.35 Td (13) Tj ET
+BT /F1 8.5 Tf 0.098 0.098 0.098 rg 425.27 332.35 Td (0) Tj ET
+0.886 0.898 0.918 RG 0.6 w 48.00 325.80 m 435.00 325.80 l S
+0.039 0.675 0.137 rg 59.00 317.53 m 59.00 319.19 57.66 320.53 56.00 320.53 c 54.34 320.53 53.00 319.19 53.00 317.53 c 53.00 315.87 54.34 314.53 56.00 314.53 c 57.66 314.53 59.00 315.87 59.00 317.53 c f
+BT /F1 8.5 Tf 0.098 0.098 0.098 rg 62.00 314.30 Td (Detect) Tj ET
+BT /F1 8.5 Tf 0.098 0.098 0.098 rg 234.12 314.30 Td (100%) Tj ET
+BT /F1 8.5 Tf 0.098 0.098 0.098 rg 336.26 314.30 Td (5) Tj ET
+BT /F1 8.5 Tf 0.098 0.098 0.098 rg 425.27 314.30 Td (0) Tj ET
+0.886 0.898 0.918 RG 0.6 w 48.00 307.75 m 435.00 307.75 l S
+0.039 0.675 0.137 rg 59.00 299.48 m 59.00 301.14 57.66 302.48 56.00 302.48 c 54.34 302.48 53.00 301.14 53.00 299.48 c 53.00 297.82 54.34 296.48 56.00 296.48 c 57.66 296.48 59.00 297.82 59.00 299.48 c f
+BT /F1 8.5 Tf 0.098 0.098 0.098 rg 62.00 296.25 Td (Respond) Tj ET
+BT /F1 8.5 Tf 0.098 0.098 0.098 rg 238.84 296.25 Td (96%) Tj ET
+BT /F1 8.5 Tf 0.098 0.098 0.098 rg 331.54 296.25 Td (13) Tj ET
+BT /F1 8.5 Tf 0.098 0.098 0.098 rg 425.27 296.25 Td (0) Tj ET
+0.886 0.898 0.918 RG 0.6 w 48.00 289.70 m 435.00 289.70 l S
+0.984 0.702 0.082 rg 59.00 281.43 m 59.00 283.09 57.66 284.43 56.00 284.43 c 54.34 284.43 53.00 283.09 53.00 281.43 c 53.00 279.77 54.34 278.43 56.00 278.43 c 57.66 278.43 59.00 279.77 59.00 281.43 c f
+BT /F1 8.5 Tf 0.098 0.098 0.098 rg 62.00 278.20 Td (Recover) Tj ET
+BT /F1 8.5 Tf 0.098 0.098 0.098 rg 238.84 278.20 Td (83%) Tj ET
+BT /F1 8.5 Tf 0.098 0.098 0.098 rg 331.54 278.20 Td (12) Tj ET
+BT /F1 8.5 Tf 0.098 0.098 0.098 rg 425.27 278.20 Td (2) Tj ET
+0.886 0.898 0.918 RG 0.6 w 48.00 271.65 m 435.00 271.65 l S
+BT /F2 7.1 Tf 0.373 0.400 0.439 rg 53.00 257.05 Td (Program outcome \(C-SCRM\)) Tj ET
+BT /F2 7.1 Tf 0.373 0.400 0.439 rg 145.88 257.05 Td (Evidence from the app) Tj ET
+BT /F2 7.1 Tf 0.373 0.400 0.439 rg 420.39 257.05 Td (Current) Tj ET
+BT /F2 7.1 Tf 0.373 0.400 0.439 rg 475.33 257.05 Td (Target) Tj ET
+BT /F2 7.1 Tf 0.373 0.400 0.439 rg 507.08 257.05 Td (Gap) Tj ET
+0.788 0.808 0.839 RG 0.8 w 48.00 250.77 m 564.00 250.77 l S
+BT /F2 7.6 Tf 0.098 0.098 0.098 rg 53.00 240.17 Td (GV.SC-01) Tj ET
+BT /F1 7.6 Tf 0.098 0.098 0.098 rg 145.88 240.17 Td (Methodology, tiering rules and 9 risk appetite KRIs defined; 2 KRI\(s\)) Tj ET
+BT /F1 7.6 Tf 0.098 0.098 0.098 rg 145.88 230.29 Td (outside appetite) Tj ET
+BT /F1 7.6 Tf 0.098 0.098 0.098 rg 426.05 240.17 Td (Tier 2) Tj ET
+BT /F1 7.6 Tf 0.098 0.098 0.098 rg 477.65 240.17 Td (Tier 3) Tj ET
+BT /F1 7.6 Tf 0.753 0.224 0.169 rg 507.08 240.17 Td (Below target) Tj ET
+0.886 0.898 0.918 RG 0.6 w 48.00 224.01 m 564.00 224.01 l S
+BT /F2 7.6 Tf 0.098 0.098 0.098 rg 53.00 213.41 Td (GV.SC-02) Tj ET
+BT /F1 7.6 Tf 0.098 0.098 0.098 rg 145.88 213.41 Td (15 of 15 vendors have a named internal owner and analyst; approvals) Tj ET
+BT /F1 7.6 Tf 0.098 0.098 0.098 rg 145.88 203.53 Td (routed by tier) Tj ET
+BT /F1 7.6 Tf 0.098 0.098 0.098 rg 426.05 213.41 Td (Tier 3) Tj ET
+BT /F1 7.6 Tf 0.098 0.098 0.098 rg 477.65 213.41 Td (Tier 3) Tj ET
+BT /F1 7.6 Tf 0.098 0.098 0.098 rg 507.08 213.41 Td (Met) Tj ET
+0.886 0.898 0.918 RG 0.6 w 48.00 197.25 m 564.00 197.25 l S
+BT /F2 7.6 Tf 0.098 0.098 0.098 rg 53.00 186.65 Td (GV.SC-03) Tj ET
+BT /F1 7.6 Tf 0.098 0.098 0.098 rg 145.88 186.65 Td (14 of 15 vendors have an SP 800-30 risk rating feeding the enterprise) Tj ET
+BT /F1 7.6 Tf 0.098 0.098 0.098 rg 145.88 176.77 Td (dashboard) Tj ET
+BT /F1 7.6 Tf 0.098 0.098 0.098 rg 426.05 186.65 Td (Tier 3) Tj ET
+BT /F1 7.6 Tf 0.098 0.098 0.098 rg 477.65 186.65 Td (Tier 3) Tj ET
+BT /F1 7.6 Tf 0.098 0.098 0.098 rg 507.08 186.65 Td (Met) Tj ET
+0.886 0.898 0.918 RG 0.6 w 48.00 170.49 m 564.00 170.49 l S
+BT /F2 7.6 Tf 0.098 0.098 0.098 rg 53.00 159.89 Td (GV.SC-04) Tj ET
+BT /F1 7.6 Tf 0.098 0.098 0.098 rg 145.88 159.89 Td (15 of 15 vendors tiered by criticality) Tj ET
+BT /F1 7.6 Tf 0.098 0.098 0.098 rg 426.05 159.89 Td (Tier 3) Tj ET
+BT /F1 7.6 Tf 0.098 0.098 0.098 rg 477.65 159.89 Td (Tier 4) Tj ET
+BT /F1 7.6 Tf 0.753 0.224 0.169 rg 507.08 159.89 Td (Below target) Tj ET
+0.886 0.898 0.918 RG 0.6 w 48.00 153.61 m 564.00 153.61 l S
+BT /F2 7.6 Tf 0.098 0.098 0.098 rg 53.00 143.01 Td (GV.SC-05) Tj ET
+BT /F1 7.6 Tf 0.098 0.098 0.098 rg 145.88 143.01 Td (20 of 25 contract-type agreements contain every required clause) Tj ET
+BT /F1 7.6 Tf 0.098 0.098 0.098 rg 426.05 143.01 Td (Tier 3) Tj ET
+BT /F1 7.6 Tf 0.098 0.098 0.098 rg 477.65 143.01 Td (Tier 3) Tj ET
+BT /F1 7.6 Tf 0.098 0.098 0.098 rg 507.08 143.01 Td (Met) Tj ET
+0.886 0.898 0.918 RG 0.6 w 48.00 136.73 m 564.00 136.73 l S
+BT /F2 7.6 Tf 0.098 0.098 0.098 rg 53.00 126.13 Td (GV.SC-06) Tj ET
+BT /F1 7.6 Tf 0.098 0.098 0.098 rg 145.88 126.13 Td (8 of 9 Critical and High vendors had a reviewed due diligence) Tj ET
+BT /F1 7.6 Tf 0.098 0.098 0.098 rg 145.88 116.25 Td (questionnaire) Tj ET
+BT /F1 7.6 Tf 0.098 0.098 0.098 rg 426.05 126.13 Td (Tier 3) Tj ET
+BT /F1 7.6 Tf 0.098 0.098 0.098 rg 477.65 126.13 Td (Tier 3) Tj ET
+BT /F1 7.6 Tf 0.098 0.098 0.098 rg 507.08 126.13 Td (Met) Tj ET
+0.886 0.898 0.918 RG 0.6 w 48.00 109.97 m 564.00 109.97 l S
+BT /F2 7.6 Tf 0.098 0.098 0.098 rg 53.00 99.37 Td (GV.SC-07) Tj ET
+BT /F1 7.6 Tf 0.098 0.098 0.098 rg 145.88 99.37 Td (11 of 15 vendors have a current risk assessment \(not overdue\)) Tj ET
+BT /F1 7.6 Tf 0.098 0.098 0.098 rg 426.05 99.37 Td (Tier 2) Tj ET
+BT /F1 7.6 Tf 0.098 0.098 0.098 rg 477.65 99.37 Td (Tier 4) Tj ET
+BT /F1 7.6 Tf 0.753 0.224 0.169 rg 507.08 99.37 Td (Below target) Tj ET
+0.886 0.898 0.918 RG 0.6 w 48.00 93.09 m 564.00 93.09 l S
+BT /F2 7.6 Tf 0.098 0.098 0.098 rg 53.00 82.49 Td (GV.SC-08) Tj ET
+BT /F1 7.6 Tf 0.098 0.098 0.098 rg 145.88 82.49 Td (13 of 13 vendors commit to 72-hour notice and joint incident response) Tj ET
+BT /F1 7.6 Tf 0.098 0.098 0.098 rg 145.88 72.61 Td (\(F-02, F-03\)) Tj ET
+BT /F1 7.6 Tf 0.098 0.098 0.098 rg 426.05 82.49 Td (Tier 3) Tj ET
+BT /F1 7.6 Tf 0.098 0.098 0.098 rg 477.65 82.49 Td (Tier 3) Tj ET
+BT /F1 7.6 Tf 0.098 0.098 0.098 rg 507.08 82.49 Td (Met) Tj ET
+0.886 0.898 0.918 RG 0.6 w 48.00 66.33 m 564.00 66.33 l S
 0.886 0.898 0.918 RG 0.6 w 48.00 34.00 m 564.00 34.00 l S
-BT /F1 7 Tf 0.373 0.400 0.439 rg 48.00 22.00 Td (TPRM Workbench  ·  Third-Party Risk Executive Summary  ·  As of Nov 29, 2026  ·  Practice data) Tj ET
-BT /F1 7 Tf 0.373 0.400 0.439 rg 528.20 22.00 Td (Page 1 of 3) Tj ET
+BT /F1 7 Tf 0.373 0.400 0.439 rg 48.00 22.00 Td (TPRM Workbench  ·  Third-Party Risk Executive Summary  ·  As of Dec 3, 2026  ·  Practice data) Tj ET
+BT /F1 7 Tf 0.373 0.400 0.439 rg 528.20 22.00 Td (Page 1 of 4) Tj ET
 endstream
 endobj
 6 0 obj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 5 0 R >>
 endobj
 7 0 obj
-<< /Length 19317 >>
+<< /Length 11916 >>
+stream
+BT /F2 7.1 Tf 0.373 0.400 0.439 rg 53.00 730.40 Td (Program outcome \(C-SCRM\)) Tj ET
+BT /F2 7.1 Tf 0.373 0.400 0.439 rg 145.88 730.40 Td (Evidence from the app) Tj ET
+BT /F2 7.1 Tf 0.373 0.400 0.439 rg 420.39 730.40 Td (Current) Tj ET
+BT /F2 7.1 Tf 0.373 0.400 0.439 rg 475.33 730.40 Td (Target) Tj ET
+BT /F2 7.1 Tf 0.373 0.400 0.439 rg 507.08 730.40 Td (Gap) Tj ET
+0.788 0.808 0.839 RG 0.8 w 48.00 724.12 m 564.00 724.12 l S
+BT /F2 7.6 Tf 0.098 0.098 0.098 rg 53.00 713.52 Td (GV.SC-09) Tj ET
+BT /F1 7.6 Tf 0.098 0.098 0.098 rg 145.88 713.52 Td (27 of 35 evidence items current; 5 monitoring events logged) Tj ET
+BT /F1 7.6 Tf 0.098 0.098 0.098 rg 426.05 713.52 Td (Tier 2) Tj ET
+BT /F1 7.6 Tf 0.098 0.098 0.098 rg 477.65 713.52 Td (Tier 3) Tj ET
+BT /F1 7.6 Tf 0.753 0.224 0.169 rg 507.08 713.52 Td (Below target) Tj ET
+0.886 0.898 0.918 RG 0.6 w 48.00 707.24 m 564.00 707.24 l S
+BT /F2 7.6 Tf 0.098 0.098 0.098 rg 53.00 696.64 Td (GV.SC-10) Tj ET
+BT /F1 7.6 Tf 0.098 0.098 0.098 rg 145.88 696.64 Td (24 of 25 agreements require data return or destruction; offboarding) Tj ET
+BT /F1 7.6 Tf 0.098 0.098 0.098 rg 145.88 686.76 Td (checklist in use) Tj ET
+BT /F1 7.6 Tf 0.098 0.098 0.098 rg 426.05 696.64 Td (Tier 3) Tj ET
+BT /F1 7.6 Tf 0.098 0.098 0.098 rg 477.65 696.64 Td (Tier 3) Tj ET
+BT /F1 7.6 Tf 0.098 0.098 0.098 rg 507.08 696.64 Td (Met) Tj ET
+0.886 0.898 0.918 RG 0.6 w 48.00 680.48 m 564.00 680.48 l S
+BT /F2 7.6 Tf 0.098 0.098 0.098 rg 53.00 669.88 Td (GV.OC-05) Tj ET
+BT /F1 7.6 Tf 0.098 0.098 0.098 rg 145.88 669.88 Td (9 of 9 business services mapped to the vendors they depend on) Tj ET
+BT /F1 7.6 Tf 0.098 0.098 0.098 rg 426.05 669.88 Td (Tier 3) Tj ET
+BT /F1 7.6 Tf 0.098 0.098 0.098 rg 477.65 669.88 Td (Tier 3) Tj ET
+BT /F1 7.6 Tf 0.098 0.098 0.098 rg 507.08 669.88 Td (Met) Tj ET
+0.886 0.898 0.918 RG 0.6 w 48.00 663.60 m 564.00 663.60 l S
+BT /F2 7.6 Tf 0.098 0.098 0.098 rg 53.00 653.00 Td (GV.RM-05) Tj ET
+BT /F1 7.6 Tf 0.098 0.098 0.098 rg 145.88 653.00 Td (Risk appetite thresholds set; supplier KRIs shown on the dashboard and) Tj ET
+BT /F1 7.6 Tf 0.098 0.098 0.098 rg 145.88 643.12 Td (in the executive summary) Tj ET
+BT /F1 7.6 Tf 0.098 0.098 0.098 rg 426.05 653.00 Td (Tier 3) Tj ET
+BT /F1 7.6 Tf 0.098 0.098 0.098 rg 477.65 653.00 Td (Tier 3) Tj ET
+BT /F1 7.6 Tf 0.098 0.098 0.098 rg 507.08 653.00 Td (Met) Tj ET
+0.886 0.898 0.918 RG 0.6 w 48.00 636.84 m 564.00 636.84 l S
+BT /F2 7.6 Tf 0.098 0.098 0.098 rg 53.00 626.24 Td (ID.AM-04) Tj ET
+BT /F1 7.6 Tf 0.098 0.098 0.098 rg 145.88 626.24 Td (15 of 15 vendors linked to the services they provide) Tj ET
+BT /F1 7.6 Tf 0.098 0.098 0.098 rg 426.05 626.24 Td (Tier 3) Tj ET
+BT /F1 7.6 Tf 0.098 0.098 0.098 rg 477.65 626.24 Td (Tier 3) Tj ET
+BT /F1 7.6 Tf 0.098 0.098 0.098 rg 507.08 626.24 Td (Met) Tj ET
+0.886 0.898 0.918 RG 0.6 w 48.00 619.96 m 564.00 619.96 l S
+BT /F2 7.6 Tf 0.098 0.098 0.098 rg 53.00 609.36 Td (ID.RA-10) Tj ET
+BT /F1 7.6 Tf 0.098 0.098 0.098 rg 145.88 609.36 Td (4 of 4 Critical vendors have a completed security assessment) Tj ET
+BT /F1 7.6 Tf 0.098 0.098 0.098 rg 426.05 609.36 Td (Tier 3) Tj ET
+BT /F1 7.6 Tf 0.098 0.098 0.098 rg 477.65 609.36 Td (Tier 4) Tj ET
+BT /F1 7.6 Tf 0.753 0.224 0.169 rg 507.08 609.36 Td (Below target) Tj ET
+0.886 0.898 0.918 RG 0.6 w 48.00 603.08 m 564.00 603.08 l S
+BT /F2 7.6 Tf 0.098 0.098 0.098 rg 53.00 592.48 Td (DE.CM-06) Tj ET
+BT /F1 7.6 Tf 0.098 0.098 0.098 rg 145.88 592.48 Td (6 of 9 Critical and High vendors monitored with current evidence and) Tj ET
+BT /F1 7.6 Tf 0.098 0.098 0.098 rg 145.88 582.60 Td (assessments) Tj ET
+BT /F1 7.6 Tf 0.098 0.098 0.098 rg 426.05 592.48 Td (Tier 2) Tj ET
+BT /F1 7.6 Tf 0.098 0.098 0.098 rg 477.65 592.48 Td (Tier 3) Tj ET
+BT /F1 7.6 Tf 0.753 0.224 0.169 rg 507.08 592.48 Td (Below target) Tj ET
+0.886 0.898 0.918 RG 0.6 w 48.00 576.32 m 564.00 576.32 l S
+BT /F2 7.6 Tf 0.098 0.098 0.098 rg 53.00 565.72 Td (RS.MA-01) Tj ET
+BT /F1 7.6 Tf 0.098 0.098 0.098 rg 145.88 565.72 Td (10 of 10 vendors agree to coordinate incident response with us \(F-03\)) Tj ET
+BT /F1 7.6 Tf 0.098 0.098 0.098 rg 426.05 565.72 Td (Tier 3) Tj ET
+BT /F1 7.6 Tf 0.098 0.098 0.098 rg 477.65 565.72 Td (Tier 3) Tj ET
+BT /F1 7.6 Tf 0.098 0.098 0.098 rg 507.08 565.72 Td (Met) Tj ET
+0.886 0.898 0.918 RG 0.6 w 48.00 559.44 m 564.00 559.44 l S
+BT /F2 7.6 Tf 0.098 0.098 0.098 rg 53.00 548.84 Td (ID.IM-02) Tj ET
+BT /F1 7.6 Tf 0.098 0.098 0.098 rg 145.88 548.84 Td (10 of 10 SOC 2 reports reviewed; pen test summaries collected for) Tj ET
+BT /F1 7.6 Tf 0.098 0.098 0.098 rg 145.88 538.96 Td (Critical and High vendors) Tj ET
+BT /F1 7.6 Tf 0.098 0.098 0.098 rg 426.05 548.84 Td (Tier 3) Tj ET
+BT /F1 7.6 Tf 0.098 0.098 0.098 rg 477.65 548.84 Td (Tier 3) Tj ET
+BT /F1 7.6 Tf 0.098 0.098 0.098 rg 507.08 548.84 Td (Met) Tj ET
+0.886 0.898 0.918 RG 0.6 w 48.00 532.68 m 564.00 532.68 l S
+BT /F2 12.5 Tf 0.098 0.098 0.098 rg 48.00 511.68 Td (Risk appetite \(key risk indicators\)) Tj ET
+0.886 0.898 0.918 RG 0.9 w 48.00 505.68 m 564.00 505.68 l S
+BT /F2 8 Tf 0.373 0.400 0.439 rg 53.00 487.18 Td (Key risk indicator) Tj ET
+BT /F2 8 Tf 0.373 0.400 0.439 rg 314.01 487.18 Td (Current) Tj ET
+BT /F2 8 Tf 0.373 0.400 0.439 rg 364.58 487.18 Td (Green up to) Tj ET
+BT /F2 8 Tf 0.373 0.400 0.439 rg 430.25 487.18 Td (Amber up to) Tj ET
+BT /F2 8 Tf 0.373 0.400 0.439 rg 486.44 487.18 Td (Status) Tj ET
+0.788 0.808 0.839 RG 0.8 w 48.00 480.63 m 564.00 480.63 l S
+BT /F1 8.5 Tf 0.098 0.098 0.098 rg 53.00 469.13 Td (Critical and High vendors overdue for reassessment) Tj ET
+BT /F1 8.5 Tf 0.098 0.098 0.098 rg 325.27 469.13 Td (22%) Tj ET
+BT /F1 8.5 Tf 0.098 0.098 0.098 rg 397.08 469.13 Td (0%) Tj ET
+BT /F1 8.5 Tf 0.098 0.098 0.098 rg 459.43 469.13 Td (25%) Tj ET
+0.984 0.702 0.082 rg 492.44 472.36 m 492.44 474.02 491.10 475.36 489.44 475.36 c 487.78 475.36 486.44 474.02 486.44 472.36 c 486.44 470.70 487.78 469.36 489.44 469.36 c 491.10 469.36 492.44 470.70 492.44 472.36 c f
+BT /F1 8.5 Tf 0.098 0.098 0.098 rg 495.44 469.13 Td (Approaching) Tj ET
+BT /F1 8.5 Tf 0.098 0.098 0.098 rg 495.44 458.08 Td (limit) Tj ET
+0.886 0.898 0.918 RG 0.6 w 48.00 451.53 m 564.00 451.53 l S
+BT /F1 8.5 Tf 0.098 0.098 0.098 rg 53.00 440.03 Td (Critical vendors more than 30 days overdue) Tj ET
+BT /F1 8.5 Tf 0.098 0.098 0.098 rg 337.55 440.03 Td (1) Tj ET
+BT /F1 8.5 Tf 0.098 0.098 0.098 rg 404.63 440.03 Td (0) Tj ET
+BT /F1 8.5 Tf 0.098 0.098 0.098 rg 471.71 440.03 Td (0) Tj ET
+0.863 0.235 0.239 rg 492.44 443.26 m 492.44 444.92 491.10 446.26 489.44 446.26 c 487.78 446.26 486.44 444.92 486.44 443.26 c 486.44 441.60 487.78 440.26 489.44 440.26 c 491.10 440.26 492.44 441.60 492.44 443.26 c f
+BT /F1 8.5 Tf 0.098 0.098 0.098 rg 495.44 440.03 Td (Outside appetite) Tj ET
+0.886 0.898 0.918 RG 0.6 w 48.00 433.48 m 564.00 433.48 l S
+BT /F1 8.5 Tf 0.098 0.098 0.098 rg 53.00 421.98 Td (Findings past their due date) Tj ET
+BT /F1 8.5 Tf 0.098 0.098 0.098 rg 337.55 421.98 Td (5) Tj ET
+BT /F1 8.5 Tf 0.098 0.098 0.098 rg 404.63 421.98 Td (0) Tj ET
+BT /F1 8.5 Tf 0.098 0.098 0.098 rg 471.71 421.98 Td (5) Tj ET
+0.984 0.702 0.082 rg 492.44 425.21 m 492.44 426.87 491.10 428.21 489.44 428.21 c 487.78 428.21 486.44 426.87 486.44 425.21 c 486.44 423.55 487.78 422.21 489.44 422.21 c 491.10 422.21 492.44 423.55 492.44 425.21 c f
+BT /F1 8.5 Tf 0.098 0.098 0.098 rg 495.44 421.98 Td (Approaching) Tj ET
+BT /F1 8.5 Tf 0.098 0.098 0.098 rg 495.44 410.93 Td (limit) Tj ET
+0.886 0.898 0.918 RG 0.6 w 48.00 404.38 m 564.00 404.38 l S
+BT /F1 8.5 Tf 0.098 0.098 0.098 rg 53.00 392.88 Td (Evidence items expired) Tj ET
+BT /F1 8.5 Tf 0.098 0.098 0.098 rg 325.27 392.88 Td (23%) Tj ET
+BT /F1 8.5 Tf 0.098 0.098 0.098 rg 392.35 392.88 Td (10%) Tj ET
+BT /F1 8.5 Tf 0.098 0.098 0.098 rg 459.43 392.88 Td (25%) Tj ET
+0.984 0.702 0.082 rg 492.44 396.11 m 492.44 397.77 491.10 399.11 489.44 399.11 c 487.78 399.11 486.44 397.77 486.44 396.11 c 486.44 394.45 487.78 393.11 489.44 393.11 c 491.10 393.11 492.44 394.45 492.44 396.11 c f
+BT /F1 8.5 Tf 0.098 0.098 0.098 rg 495.44 392.88 Td (Approaching) Tj ET
+BT /F1 8.5 Tf 0.098 0.098 0.098 rg 495.44 381.83 Td (limit) Tj ET
+0.886 0.898 0.918 RG 0.6 w 48.00 375.28 m 564.00 375.28 l S
+BT /F1 8.5 Tf 0.098 0.098 0.098 rg 53.00 363.78 Td (Expired risk exceptions) Tj ET
+BT /F1 8.5 Tf 0.098 0.098 0.098 rg 337.55 363.78 Td (1) Tj ET
+BT /F1 8.5 Tf 0.098 0.098 0.098 rg 404.63 363.78 Td (0) Tj ET
+BT /F1 8.5 Tf 0.098 0.098 0.098 rg 471.71 363.78 Td (0) Tj ET
+0.863 0.235 0.239 rg 492.44 367.01 m 492.44 368.67 491.10 370.01 489.44 370.01 c 487.78 370.01 486.44 368.67 486.44 367.01 c 486.44 365.35 487.78 364.01 489.44 364.01 c 491.10 364.01 492.44 365.35 492.44 367.01 c f
+BT /F1 8.5 Tf 0.098 0.098 0.098 rg 495.44 363.78 Td (Outside appetite) Tj ET
+0.886 0.898 0.918 RG 0.6 w 48.00 357.23 m 564.00 357.23 l S
+BT /F1 8.5 Tf 0.098 0.098 0.098 rg 53.00 345.73 Td (Vendors with High or Very High residual risk) Tj ET
+BT /F1 8.5 Tf 0.098 0.098 0.098 rg 325.27 345.73 Td (33%) Tj ET
+BT /F1 8.5 Tf 0.098 0.098 0.098 rg 392.35 345.73 Td (20%) Tj ET
+BT /F1 8.5 Tf 0.098 0.098 0.098 rg 459.43 345.73 Td (35%) Tj ET
+0.984 0.702 0.082 rg 492.44 348.96 m 492.44 350.62 491.10 351.96 489.44 351.96 c 487.78 351.96 486.44 350.62 486.44 348.96 c 486.44 347.30 487.78 345.96 489.44 345.96 c 491.10 345.96 492.44 347.30 492.44 348.96 c f
+BT /F1 8.5 Tf 0.098 0.098 0.098 rg 495.44 345.73 Td (Approaching) Tj ET
+BT /F1 8.5 Tf 0.098 0.098 0.098 rg 495.44 334.68 Td (limit) Tj ET
+0.886 0.898 0.918 RG 0.6 w 48.00 328.13 m 564.00 328.13 l S
+BT /F1 8.5 Tf 0.098 0.098 0.098 rg 53.00 316.63 Td (Average questionnaire cycle time, last 12 months) Tj ET
+BT /F1 8.5 Tf 0.098 0.098 0.098 rg 312.51 316.63 Td (44 days) Tj ET
+BT /F1 8.5 Tf 0.098 0.098 0.098 rg 379.59 316.63 Td (30 days) Tj ET
+BT /F1 8.5 Tf 0.098 0.098 0.098 rg 446.67 316.63 Td (45 days) Tj ET
+0.984 0.702 0.082 rg 492.44 319.86 m 492.44 321.52 491.10 322.86 489.44 322.86 c 487.78 322.86 486.44 321.52 486.44 319.86 c 486.44 318.20 487.78 316.86 489.44 316.86 c 491.10 316.86 492.44 318.20 492.44 319.86 c f
+BT /F1 8.5 Tf 0.098 0.098 0.098 rg 495.44 316.63 Td (Approaching) Tj ET
+BT /F1 8.5 Tf 0.098 0.098 0.098 rg 495.44 305.58 Td (limit) Tj ET
+0.886 0.898 0.918 RG 0.6 w 48.00 299.03 m 564.00 299.03 l S
+BT /F1 8.5 Tf 0.098 0.098 0.098 rg 53.00 287.53 Td (Agreements missing required clauses) Tj ET
+BT /F1 8.5 Tf 0.098 0.098 0.098 rg 337.55 287.53 Td (5) Tj ET
+BT /F1 8.5 Tf 0.098 0.098 0.098 rg 404.63 287.53 Td (0) Tj ET
+BT /F1 8.5 Tf 0.098 0.098 0.098 rg 471.71 287.53 Td (5) Tj ET
+0.984 0.702 0.082 rg 492.44 290.76 m 492.44 292.42 491.10 293.76 489.44 293.76 c 487.78 293.76 486.44 292.42 486.44 290.76 c 486.44 289.10 487.78 287.76 489.44 287.76 c 491.10 287.76 492.44 289.10 492.44 290.76 c f
+BT /F1 8.5 Tf 0.098 0.098 0.098 rg 495.44 287.53 Td (Approaching) Tj ET
+BT /F1 8.5 Tf 0.098 0.098 0.098 rg 495.44 276.48 Td (limit) Tj ET
+0.886 0.898 0.918 RG 0.6 w 48.00 269.93 m 564.00 269.93 l S
+BT /F1 8.5 Tf 0.098 0.098 0.098 rg 53.00 258.43 Td (Vendor records below 80% complete) Tj ET
+BT /F1 8.5 Tf 0.098 0.098 0.098 rg 330.00 258.43 Td (7%) Tj ET
+BT /F1 8.5 Tf 0.098 0.098 0.098 rg 392.35 258.43 Td (10%) Tj ET
+BT /F1 8.5 Tf 0.098 0.098 0.098 rg 459.43 258.43 Td (25%) Tj ET
+0.039 0.675 0.137 rg 492.44 261.66 m 492.44 263.32 491.10 264.66 489.44 264.66 c 487.78 264.66 486.44 263.32 486.44 261.66 c 486.44 260.00 487.78 258.66 489.44 258.66 c 491.10 258.66 492.44 260.00 492.44 261.66 c f
+BT /F1 8.5 Tf 0.098 0.098 0.098 rg 495.44 258.43 Td (Within appetite) Tj ET
+0.886 0.898 0.918 RG 0.6 w 48.00 251.88 m 564.00 251.88 l S
+BT /F2 12.5 Tf 0.098 0.098 0.098 rg 48.00 230.88 Td (Risk picture) Tj ET
+0.886 0.898 0.918 RG 0.9 w 48.00 224.88 m 564.00 224.88 l S
+0.886 0.898 0.918 RG 0.6 w 48.00 34.00 m 564.00 34.00 l S
+BT /F1 7 Tf 0.373 0.400 0.439 rg 48.00 22.00 Td (TPRM Workbench  ·  Third-Party Risk Executive Summary  ·  As of Dec 3, 2026  ·  Practice data) Tj ET
+BT /F1 7 Tf 0.373 0.400 0.439 rg 528.20 22.00 Td (Page 2 of 4) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 7 0 R >>
+endobj
+9 0 obj
+<< /Length 19316 >>
 stream
 BT /F2 9.5 Tf 0.098 0.098 0.098 rg 48.00 738.00 Td (Risk heat map) Tj ET
 BT /F1 7 Tf 0.373 0.400 0.439 rg 83.27 710.00 Td (Very High) Tj ET
@@ -377,15 +554,15 @@ BT /F1 8.5 Tf 0.098 0.098 0.098 rg 53.00 66.55 Td (Questionnaires past due) Tj E
 BT /F1 8.5 Tf 0.098 0.098 0.098 rg 347.87 66.55 Td (1) Tj ET
 0.886 0.898 0.918 RG 0.6 w 48.00 60.00 m 357.60 60.00 l S
 0.886 0.898 0.918 RG 0.6 w 48.00 34.00 m 564.00 34.00 l S
-BT /F1 7 Tf 0.373 0.400 0.439 rg 48.00 22.00 Td (TPRM Workbench  ·  Third-Party Risk Executive Summary  ·  As of Nov 29, 2026  ·  Practice data) Tj ET
-BT /F1 7 Tf 0.373 0.400 0.439 rg 528.20 22.00 Td (Page 2 of 3) Tj ET
+BT /F1 7 Tf 0.373 0.400 0.439 rg 48.00 22.00 Td (TPRM Workbench  ·  Third-Party Risk Executive Summary  ·  As of Dec 3, 2026  ·  Practice data) Tj ET
+BT /F1 7 Tf 0.373 0.400 0.439 rg 528.20 22.00 Td (Page 3 of 4) Tj ET
 endstream
 endobj
-8 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 7 0 R >>
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 9 0 R >>
 endobj
-9 0 obj
-<< /Length 8938 >>
+11 0 obj
+<< /Length 8937 >>
 stream
 BT /F2 8 Tf 0.373 0.400 0.439 rg 53.00 729.50 Td (Measure) Tj ET
 BT /F2 8 Tf 0.373 0.400 0.439 rg 329.98 729.50 Td (Count) Tj ET
@@ -402,15 +579,15 @@ BT /F2 7.5 Tf 0.373 0.400 0.439 rg 231.56 651.90 Td (Was due) Tj ET
 0.788 0.808 0.839 RG 0.8 w 48.00 645.50 m 296.00 645.50 l S
 BT /F1 8 Tf 0.098 0.098 0.098 rg 53.00 634.50 Td (ClearPath Document Imaging) Tj ET
 BT /F1 8 Tf 0.098 0.098 0.098 rg 177.00 634.50 Td (Moderate) Tj ET
-BT /F2 8 Tf 0.753 0.224 0.169 rg 231.56 634.50 Td (Sep 20, 2026) Tj ET
+BT /F2 8 Tf 0.753 0.224 0.169 rg 231.56 634.50 Td (Sep 24, 2026) Tj ET
 0.886 0.898 0.918 RG 0.6 w 48.00 628.10 m 296.00 628.10 l S
 BT /F1 8 Tf 0.098 0.098 0.098 rg 53.00 617.10 Td (Ironclad Relay Systems) Tj ET
 BT /F1 8 Tf 0.098 0.098 0.098 rg 177.00 617.10 Td (Critical) Tj ET
-BT /F2 8 Tf 0.753 0.224 0.169 rg 231.56 617.10 Td (Sep 25, 2026) Tj ET
+BT /F2 8 Tf 0.753 0.224 0.169 rg 231.56 617.10 Td (Sep 29, 2026) Tj ET
 0.886 0.898 0.918 RG 0.6 w 48.00 610.70 m 296.00 610.70 l S
 BT /F1 8 Tf 0.098 0.098 0.098 rg 53.00 599.70 Td (Coastal Fiber Networks) Tj ET
 BT /F1 8 Tf 0.098 0.098 0.098 rg 177.00 599.70 Td (High) Tj ET
-BT /F2 8 Tf 0.753 0.224 0.169 rg 231.56 599.70 Td (Nov 9, 2026) Tj ET
+BT /F2 8 Tf 0.753 0.224 0.169 rg 231.56 599.70 Td (Nov 13, 2026) Tj ET
 0.886 0.898 0.918 RG 0.6 w 48.00 593.30 m 296.00 593.30 l S
 BT /F2 9.5 Tf 0.098 0.098 0.098 rg 316.00 663.90 Td (Due in the next 90 days) Tj ET
 BT /F2 7.5 Tf 0.373 0.400 0.439 rg 321.00 651.90 Td (Vendor) Tj ET
@@ -419,19 +596,19 @@ BT /F2 7.5 Tf 0.373 0.400 0.439 rg 499.56 651.90 Td (Due) Tj ET
 0.788 0.808 0.839 RG 0.8 w 316.00 645.50 m 564.00 645.50 l S
 BT /F1 8 Tf 0.098 0.098 0.098 rg 321.00 634.50 Td (GridLogic Controls) Tj ET
 BT /F1 8 Tf 0.098 0.098 0.098 rg 445.00 634.50 Td (Critical) Tj ET
-BT /F1 8 Tf 0.098 0.098 0.098 rg 499.56 634.50 Td (Dec 4, 2026) Tj ET
+BT /F1 8 Tf 0.098 0.098 0.098 rg 499.56 634.50 Td (Dec 8, 2026) Tj ET
 0.886 0.898 0.918 RG 0.6 w 316.00 628.10 m 564.00 628.10 l S
 BT /F1 8 Tf 0.098 0.098 0.098 rg 321.00 617.10 Td (Bayou Cloud Hosting) Tj ET
 BT /F1 8 Tf 0.098 0.098 0.098 rg 445.00 617.10 Td (Critical) Tj ET
-BT /F1 8 Tf 0.098 0.098 0.098 rg 499.56 617.10 Td (Dec 4, 2026) Tj ET
+BT /F1 8 Tf 0.098 0.098 0.098 rg 499.56 617.10 Td (Dec 8, 2026) Tj ET
 0.886 0.898 0.918 RG 0.6 w 316.00 610.70 m 564.00 610.70 l S
 BT /F1 8 Tf 0.098 0.098 0.098 rg 321.00 599.70 Td (Northstar Analytics) Tj ET
 BT /F1 8 Tf 0.098 0.098 0.098 rg 445.00 599.70 Td (Moderate) Tj ET
-BT /F1 8 Tf 0.098 0.098 0.098 rg 499.56 599.70 Td (Dec 19, 2026) Tj ET
+BT /F1 8 Tf 0.098 0.098 0.098 rg 499.56 599.70 Td (Dec 23, 2026) Tj ET
 0.886 0.898 0.918 RG 0.6 w 316.00 593.30 m 564.00 593.30 l S
 BT /F1 8 Tf 0.098 0.098 0.098 rg 321.00 582.30 Td (Brightline Marketing Co.) Tj ET
 BT /F1 8 Tf 0.098 0.098 0.098 rg 445.00 582.30 Td (Low) Tj ET
-BT /F1 8 Tf 0.098 0.098 0.098 rg 499.56 582.30 Td (Dec 29, 2026) Tj ET
+BT /F1 8 Tf 0.098 0.098 0.098 rg 499.56 582.30 Td (Jan 2, 2027) Tj ET
 0.886 0.898 0.918 RG 0.6 w 316.00 575.90 m 564.00 575.90 l S
 BT /F2 12.5 Tf 0.098 0.098 0.098 rg 48.00 554.90 Td (Risk exceptions \(active and expired\)) Tj ET
 0.886 0.898 0.918 RG 0.9 w 48.00 548.90 m 564.00 548.90 l S
@@ -444,20 +621,20 @@ BT /F2 8 Tf 0.373 0.400 0.439 rg 512.24 530.40 Td (State) Tj ET
 BT /F1 8.5 Tf 0.098 0.098 0.098 rg 53.00 512.35 Td (Coastal Fiber Networks) Tj ET
 BT /F1 8.5 Tf 0.098 0.098 0.098 rg 176.84 512.35 Td (No right-to-audit clause in MSA) Tj ET
 BT /F1 8.5 Tf 0.098 0.098 0.098 rg 352.28 512.35 Td (Jan Levinson, CISO) Tj ET
-BT /F1 8.5 Tf 0.098 0.098 0.098 rg 445.16 512.35 Td (Nov 14, 2026) Tj ET
+BT /F1 8.5 Tf 0.098 0.098 0.098 rg 445.16 512.35 Td (Nov 18, 2026) Tj ET
 BT /F2 8.5 Tf 0.753 0.224 0.169 rg 512.24 512.35 Td (Expired) Tj ET
 0.886 0.898 0.918 RG 0.6 w 48.00 505.80 m 564.00 505.80 l S
 BT /F1 8.5 Tf 0.098 0.098 0.098 rg 53.00 494.30 Td (GridLogic Controls) Tj ET
 BT /F1 8.5 Tf 0.098 0.098 0.098 rg 176.84 494.30 Td (Persistent vendor VPN for EMS support) Tj ET
 BT /F1 8.5 Tf 0.098 0.098 0.098 rg 352.28 494.30 Td (Jan Levinson, CISO) Tj ET
-BT /F1 8.5 Tf 0.098 0.098 0.098 rg 445.16 494.30 Td (Feb 12, 2027) Tj ET
+BT /F1 8.5 Tf 0.098 0.098 0.098 rg 445.16 494.30 Td (Feb 16, 2027) Tj ET
 BT /F1 8.5 Tf 0.098 0.098 0.098 rg 512.24 494.30 Td (Active) Tj ET
 0.886 0.898 0.918 RG 0.6 w 48.00 487.75 m 564.00 487.75 l S
 BT /F1 8.5 Tf 0.098 0.098 0.098 rg 53.00 476.25 Td (Meridian Health Data) Tj ET
 BT /F1 8.5 Tf 0.098 0.098 0.098 rg 53.00 465.20 Td (Exchange) Tj ET
 BT /F1 8.5 Tf 0.098 0.098 0.098 rg 176.84 476.25 Td (Unencrypted claims archive) Tj ET
 BT /F1 8.5 Tf 0.098 0.098 0.098 rg 352.28 476.25 Td (Jan Levinson, CISO) Tj ET
-BT /F1 8.5 Tf 0.098 0.098 0.098 rg 445.16 476.25 Td (May 18, 2027) Tj ET
+BT /F1 8.5 Tf 0.098 0.098 0.098 rg 445.16 476.25 Td (May 22, 2027) Tj ET
 BT /F1 8.5 Tf 0.098 0.098 0.098 rg 512.24 476.25 Td (Active) Tj ET
 0.886 0.898 0.918 RG 0.6 w 48.00 458.65 m 564.00 458.65 l S
 BT /F2 12.5 Tf 0.098 0.098 0.098 rg 48.00 437.65 Td (Agreements expiring within 90 days) Tj ET
@@ -468,75 +645,77 @@ BT /F2 8 Tf 0.373 0.400 0.439 rg 414.20 413.15 Td (Expires) Tj ET
 0.788 0.808 0.839 RG 0.8 w 48.00 406.60 m 564.00 406.60 l S
 BT /F1 8.5 Tf 0.098 0.098 0.098 rg 53.00 395.10 Td (Legacy Print & Mail) Tj ET
 BT /F1 8.5 Tf 0.098 0.098 0.098 rg 259.40 395.10 Td (DPA) Tj ET
-BT /F2 8.5 Tf 0.753 0.224 0.169 rg 414.20 395.10 Td (Jul 24, 2026 \(expired\)) Tj ET
+BT /F2 8.5 Tf 0.753 0.224 0.169 rg 414.20 395.10 Td (Jul 28, 2026 \(expired\)) Tj ET
 0.886 0.898 0.918 RG 0.6 w 48.00 388.55 m 564.00 388.55 l S
 BT /F1 8.5 Tf 0.098 0.098 0.098 rg 53.00 377.05 Td (Summit Legal Partners) Tj ET
 BT /F1 8.5 Tf 0.098 0.098 0.098 rg 259.40 377.05 Td (Contract) Tj ET
-BT /F2 8.5 Tf 0.753 0.224 0.169 rg 414.20 377.05 Td (Aug 7, 2026 \(expired\)) Tj ET
+BT /F2 8.5 Tf 0.753 0.224 0.169 rg 414.20 377.05 Td (Aug 11, 2026 \(expired\)) Tj ET
 0.886 0.898 0.918 RG 0.6 w 48.00 370.50 m 564.00 370.50 l S
 BT /F1 8.5 Tf 0.098 0.098 0.098 rg 53.00 359.00 Td (Brightline Marketing Co.) Tj ET
 BT /F1 8.5 Tf 0.098 0.098 0.098 rg 259.40 359.00 Td (Contract) Tj ET
-BT /F2 8.5 Tf 0.753 0.224 0.169 rg 414.20 359.00 Td (Aug 30, 2026 \(expired\)) Tj ET
+BT /F2 8.5 Tf 0.753 0.224 0.169 rg 414.20 359.00 Td (Sep 3, 2026 \(expired\)) Tj ET
 0.886 0.898 0.918 RG 0.6 w 48.00 352.45 m 564.00 352.45 l S
 BT /F1 8.5 Tf 0.098 0.098 0.098 rg 53.00 340.95 Td (Legacy Print & Mail) Tj ET
 BT /F1 8.5 Tf 0.098 0.098 0.098 rg 259.40 340.95 Td (Contract) Tj ET
-BT /F2 8.5 Tf 0.753 0.224 0.169 rg 414.20 340.95 Td (Sep 22, 2026 \(expired\)) Tj ET
+BT /F2 8.5 Tf 0.753 0.224 0.169 rg 414.20 340.95 Td (Sep 26, 2026 \(expired\)) Tj ET
 0.886 0.898 0.918 RG 0.6 w 48.00 334.40 m 564.00 334.40 l S
 BT /F1 8.5 Tf 0.098 0.098 0.098 rg 53.00 322.90 Td (Atlas Backup & Recovery) Tj ET
 BT /F1 8.5 Tf 0.098 0.098 0.098 rg 259.40 322.90 Td (DPA) Tj ET
-BT /F2 8.5 Tf 0.753 0.224 0.169 rg 414.20 322.90 Td (Nov 3, 2026 \(expired\)) Tj ET
+BT /F2 8.5 Tf 0.753 0.224 0.169 rg 414.20 322.90 Td (Nov 7, 2026 \(expired\)) Tj ET
 0.886 0.898 0.918 RG 0.6 w 48.00 316.35 m 564.00 316.35 l S
 BT /F1 8.5 Tf 0.098 0.098 0.098 rg 53.00 304.85 Td (Atlas Backup & Recovery) Tj ET
 BT /F1 8.5 Tf 0.098 0.098 0.098 rg 259.40 304.85 Td (SLA) Tj ET
-BT /F1 8.5 Tf 0.098 0.098 0.098 rg 414.20 304.85 Td (Dec 3, 2026) Tj ET
+BT /F1 8.5 Tf 0.098 0.098 0.098 rg 414.20 304.85 Td (Dec 7, 2026) Tj ET
 0.886 0.898 0.918 RG 0.6 w 48.00 298.30 m 564.00 298.30 l S
 BT /F1 8.5 Tf 0.098 0.098 0.098 rg 53.00 286.80 Td (Northstar Analytics) Tj ET
 BT /F1 8.5 Tf 0.098 0.098 0.098 rg 259.40 286.80 Td (DPA) Tj ET
-BT /F1 8.5 Tf 0.098 0.098 0.098 rg 414.20 286.80 Td (Dec 26, 2026) Tj ET
+BT /F1 8.5 Tf 0.098 0.098 0.098 rg 414.20 286.80 Td (Dec 30, 2026) Tj ET
 0.886 0.898 0.918 RG 0.6 w 48.00 280.25 m 564.00 280.25 l S
 BT /F1 8.5 Tf 0.098 0.098 0.098 rg 53.00 268.75 Td (Atlas Backup & Recovery) Tj ET
 BT /F1 8.5 Tf 0.098 0.098 0.098 rg 259.40 268.75 Td (MSA) Tj ET
-BT /F1 8.5 Tf 0.098 0.098 0.098 rg 414.20 268.75 Td (Jan 2, 2027) Tj ET
+BT /F1 8.5 Tf 0.098 0.098 0.098 rg 414.20 268.75 Td (Jan 6, 2027) Tj ET
 0.886 0.898 0.918 RG 0.6 w 48.00 262.20 m 564.00 262.20 l S
 BT /F1 8.5 Tf 0.098 0.098 0.098 rg 53.00 250.70 Td (Pinecrest HR Cloud) Tj ET
 BT /F1 8.5 Tf 0.098 0.098 0.098 rg 259.40 250.70 Td (DPA) Tj ET
-BT /F1 8.5 Tf 0.098 0.098 0.098 rg 414.20 250.70 Td (Jan 18, 2027) Tj ET
+BT /F1 8.5 Tf 0.098 0.098 0.098 rg 414.20 250.70 Td (Jan 22, 2027) Tj ET
 0.886 0.898 0.918 RG 0.6 w 48.00 244.15 m 564.00 244.15 l S
 BT /F1 8.5 Tf 0.098 0.098 0.098 rg 53.00 232.65 Td (Northstar Analytics) Tj ET
 BT /F1 8.5 Tf 0.098 0.098 0.098 rg 259.40 232.65 Td (MSA) Tj ET
-BT /F1 8.5 Tf 0.098 0.098 0.098 rg 414.20 232.65 Td (Jan 25, 2027) Tj ET
+BT /F1 8.5 Tf 0.098 0.098 0.098 rg 414.20 232.65 Td (Jan 29, 2027) Tj ET
 0.886 0.898 0.918 RG 0.6 w 48.00 226.10 m 564.00 226.10 l S
 BT /F1 8.5 Tf 0.098 0.098 0.098 rg 53.00 214.60 Td (Pinecrest HR Cloud) Tj ET
 BT /F1 8.5 Tf 0.098 0.098 0.098 rg 259.40 214.60 Td (MSA) Tj ET
-BT /F1 8.5 Tf 0.098 0.098 0.098 rg 414.20 214.60 Td (Feb 17, 2027) Tj ET
+BT /F1 8.5 Tf 0.098 0.098 0.098 rg 414.20 214.60 Td (Feb 21, 2027) Tj ET
 0.886 0.898 0.918 RG 0.6 w 48.00 208.05 m 564.00 208.05 l S
 0.886 0.898 0.918 RG 0.6 w 48.00 34.00 m 564.00 34.00 l S
-BT /F1 7 Tf 0.373 0.400 0.439 rg 48.00 22.00 Td (TPRM Workbench  ·  Third-Party Risk Executive Summary  ·  As of Nov 29, 2026  ·  Practice data) Tj ET
-BT /F1 7 Tf 0.373 0.400 0.439 rg 528.20 22.00 Td (Page 3 of 3) Tj ET
+BT /F1 7 Tf 0.373 0.400 0.439 rg 48.00 22.00 Td (TPRM Workbench  ·  Third-Party Risk Executive Summary  ·  As of Dec 3, 2026  ·  Practice data) Tj ET
+BT /F1 7 Tf 0.373 0.400 0.439 rg 528.20 22.00 Td (Page 4 of 4) Tj ET
 endstream
 endobj
-10 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 9 0 R >>
+12 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 11 0 R >>
 endobj
-11 0 obj
-<< /Title (Third-Party Risk Executive Summary - Nov 29, 2026) /Producer (TPRM Workbench) /CreationDate (D:20261129000000) >>
+13 0 obj
+<< /Title (Third-Party Risk Executive Summary - Dec 3, 2026) /Producer (TPRM Workbench) /CreationDate (D:20261203000000) >>
 endobj
 xref
-0 12
+0 14
 0000000000 65535 f 
 0000000015 00000 n 
 0000000064 00000 n 
-0000000134 00000 n 
-0000000231 00000 n 
-0000000333 00000 n 
-0000010825 00000 n 
-0000010961 00000 n 
-0000030331 00000 n 
-0000030467 00000 n 
-0000039457 00000 n 
-0000039594 00000 n 
+0000000141 00000 n 
+0000000238 00000 n 
+0000000340 00000 n 
+0000012027 00000 n 
+0000012163 00000 n 
+0000024132 00000 n 
+0000024268 00000 n 
+0000043637 00000 n 
+0000043774 00000 n 
+0000052764 00000 n 
+0000052902 00000 n 
 trailer
-<< /Size 12 /Root 1 0 R /Info 11 0 R >>
+<< /Size 14 /Root 1 0 R /Info 13 0 R >>
 startxref
-39735
+53042
 %%EOF

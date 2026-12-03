@@ -4,8 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TPRM Workbench | Third-party risk management practice project</title>
-<meta name="description" content="Educational third-party risk management workbench built on NIST SP 800-30r1, 800-37r2 and 800-53Ar5. Practice project with fictional demo data.">
+<meta name="description" content="Educational third-party risk management workbench built on NIST SP 800-30r1, 800-37r2 and 800-53Ar5, aligned to NIST CSF 2.0. Practice project with fictional demo data.">
 <meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Andres Espindola · GRC portfolio">
+<meta property="og:title" content="TPRM Workbench: third-party risk management on NIST SP 800-30, 800-37 and 800-53A">
+<meta property="og:description" content="Vendor tiering, risk and control assessments, NIST CSF 2.0 profiles, SOC 2 report reviews, approvals, monitoring and executive PDF reporting. Educational practice project with fictional data.">
+<meta property="og:url" content="https://a-espindola.github.io/tprm-workbench/">
+<meta property="og:image" content="https://a-espindola.github.io/tprm-workbench/docs/social-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="TPRM Workbench dashboard with key risk indicators and a risk heat map">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="Andres Espindola">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2313233a'/%3E%3Cpath d='M16 6l9 4v6c0 5-3.8 9.3-9 10-5.2-.7-9-5-9-10v-6z' fill='none' stroke='%23338ced' stroke-width='2.4'/%3E%3Cpath d='M12 16l3 3 5-6' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <style>
 :root{
@@ -198,6 +209,8 @@ mark{background:#fde68a;color:#111;border-radius:3px;padding:0 1px}
 .method p,.method li{line-height:1.55;max-width:900px}
 .method ul{padding-left:20px}
 .side{overflow-y:auto}
+/* CSF 2.0 */
+.cell-score{display:inline-block;min-width:52px;padding:3px 6px;border-radius:6px;font-weight:600;font-size:12.5px}
 </style>
 
 
@@ -220,6 +233,7 @@ mark{background:#fde68a;color:#111;border-radius:3px;padding:0 1px}
     <a class="navlink" href="#workflow" data-nav="workflow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="9" width="6" height="6" rx="1.5"/><rect x="16" y="3" width="6" height="6" rx="1.5"/><rect x="16" y="15" width="6" height="6" rx="1.5"/><path d="M8 12h4M12 6v12M12 6h4M12 18h4"/></svg>Workflow</a>
     <a class="navlink" href="#services" data-nav="services"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="5" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M7.3 11l9.4-4.8M7.3 13l9.4 4.8"/></svg>Services</a>
     <div class="navsep"></div>
+    <a class="navlink" href="#csf" data-nav="csf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="4"/></svg>NIST CSF 2.0</a>
     <a class="navlink" href="#regulatory" data-nav="regulatory"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l8 4v5c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg>Regulatory</a>
     <a class="navlink" href="#controls" data-nav="controls"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10M15 10v10"/></svg>Control Mapping</a>
     <a class="navlink" href="#reports" data-nav="reports"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Reports</a>
@@ -269,7 +283,7 @@ const CONTROLS = [
  ['RA-05','Vulnerability Monitoring and Scanning','EIT',['ID.RA-01','8.8','11.3.1','164.308(a)(1)(ii)(A)','CIP-010 R3']],
  ['SI-02','Flaw Remediation','EIT',['PR.PS-02','8.8','6.3.3','164.308(a)(1)(ii)(B)','CIP-007 R2']],
  ['IR-06','Incident Reporting','EI',['RS.CO-02, RS.CO-03','5.24, 6.8','12.10.1','164.308(a)(6)(ii), 164.410','CIP-008 R1; CIP-013 R1.2.1']],
- ['CP-09','System Backup','EIT',['PR.DS-11','8.13','—','164.308(a)(7)(ii)(A)','CIP-009 R1']],
+ ['CP-09','System Backup','EIT',['PR.DS-11, RC.RP-03','8.13','—','164.308(a)(7)(ii)(A)','CIP-009 R1']],
  ['PS-07','External Personnel Security','EI',['GV.RR-04','6.1, 6.6','12.8.2','164.308(a)(3)','CIP-004 R3']],
  ['AT-02','Literacy Training and Awareness','EI',['PR.AT-01','6.3','12.6.1','164.308(a)(5)(i)','CIP-004 R2']]];
 const FRAMEWORKS = ['NIST CSF 2.0','ISO/IEC 27001:2022','PCI DSS v4.0.1','HIPAA Security Rule','NERC CIP'];
@@ -630,6 +644,7 @@ const toCsv = (head, rows) => [head, ...rows].map(r=>r.map(csvCell).join(',')).j
 /* ===================== router ===================== */
 let libTab='overview';
 function route(){
+  if(DB && !DB.csf){ seedCsf(); save(); }
   const h = location.hash.replace(/^#/,'') || 'dashboard';
   const i = h.indexOf('-'); const page = i<0 ? h : h.slice(0,i), arg = i<0 ? '' : h.slice(i+1);
   document.querySelectorAll('[data-nav]').forEach(a=>a.classList.toggle('active', a.dataset.nav===(page==='drill'?'dashboard':page)));
@@ -647,6 +662,7 @@ function route(){
   else if(page==='regulatory') renderRegulatory(m);
   else if(page==='methodology') renderMethodology(m);
   else if(page==='search') renderSearch(m);
+  else if(page==='csf') renderCsf(m);
   else renderDashboard(m);
   updateBadges();
 }
@@ -923,6 +939,9 @@ function buildExecPdf(){
     doc.rect(kx,ky,kw,kh,{stroke:RULE,lw:0.8}); doc.text(kx+10,ky+15,k[0],{size:8,color:MUTED}); doc.text(kx+10,ky+36,String(k[1]),{size:19,bold:true}); doc.text(kx+10,ky+48,k[2],{size:7.5,color:'#8a9099'}); });
   y+=kh*2+8+10;
 
+  // NIST CSF 2.0
+  csfPdfSection(heading,table,L,CW);
+
   // Risk appetite
   heading('Risk appetite (key risk indicators)');
   table([{h:'Key risk indicator',w:.46},{h:'Current',w:.12,align:'right'},{h:'Green up to',w:.13,align:'right'},{h:'Amber up to',w:.13,align:'right'},{h:'Status',w:.16}],
@@ -1176,7 +1195,7 @@ function renderLibrary(m, id){
     $('#vlist').innerHTML = DB.vendors.slice().sort((a,b)=>a.name.localeCompare(b.name)).filter(x=>!q||x.name.toLowerCase().includes(q)||x.category.toLowerCase().includes(q)).map(x=>{const dx=derive(x);
       return `<a class="vitem ${x.id===v.id?'active':''}" href="#library-${x.id}"><div class="n">${esc(x.name)}</div><div class="m">${x.status==='Offboarded'?'<span class="muted">Offboarded</span>':riskPill(dx.risk)+`<span>risk · ${esc(x.tier)} tier</span>`}</div></a>`;}).join('')||'<div class="empty">No match</div>'; };
   drawList(); $('#libq').addEventListener('input',e=>{libQ=e.target.value;drawList();});
-  const tabs=[['overview','Executive summary'],['tiering','Tiering'],['risk','Risk (800-30)'],['security','Security (800-53A)'],['findings',`Findings & POA&M (${d.openFindings})`],
+  const tabs=[['overview','Executive summary'],['tiering','Tiering'],['risk','Risk (800-30)'],['security','Security (800-53A)'],['csf','CSF 2.0'],['findings',`Findings & POA&M (${d.openFindings})`],
     ['exceptions',`Exceptions (${d.excActive})`],['approvals',`Approvals${pendingApproval(v)?' (pending)':''}`],['questionnaire','Questionnaire & evidence'],['events',`Monitoring (${v.events.length})`],['documents',`Contracts (${v.documents.length})`],['offboarding','Offboarding'],['activity','Activity']];
   $('#vpage').innerHTML = `
     <div class="vhead"><div><h1>${esc(v.name)}</h1>
@@ -1186,7 +1205,7 @@ function renderLibrary(m, id){
     <div id="tabBody"></div>`;
   $('#vpage').querySelectorAll('.tab').forEach(b=>b.onclick=()=>{libTab=b.dataset.t;renderLibrary(m,v.id);});
   const body=$('#tabBody');
-  const T={overview:libOverview,tiering:libTiering,risk:libRisk,security:libSec,findings:libFindings,exceptions:libExceptions,approvals:libApprovals,questionnaire:libQuestionnaire,events:libEvents,documents:libDocs,offboarding:libOffboarding,activity:libActivity};
+  const T={overview:libOverview,tiering:libTiering,risk:libRisk,security:libSec,csf:libCsf,findings:libFindings,exceptions:libExceptions,approvals:libApprovals,questionnaire:libQuestionnaire,events:libEvents,documents:libDocs,offboarding:libOffboarding,activity:libActivity};
   body.innerHTML=(T[libTab]||libOverview)(v,d);
   if(libTab==='documents') body.querySelectorAll('input[data-clause]').forEach(c=>c.onchange=()=>{const doc=v.documents.find(x=>x.id===c.dataset.doc); doc.clauses[+c.dataset.clause]=c.checked; act(v,`${doc.type} clause "${CLAUSES[+c.dataset.clause]}" marked ${c.checked?'present':'missing'}.`); save(); route();});
   if(libTab==='offboarding') body.querySelectorAll('input[data-ob]').forEach(c=>c.onchange=()=>{const it=v.offboarding.items[+c.dataset.ob]; it.done=c.checked?iso(TODAY):null; it.by=c.checked?DB.user:null; act(v,`Offboarding step ${c.checked?'completed':'reopened'}: ${OFFBOARD_ITEMS[+c.dataset.ob]}.`); save(); route();});
@@ -1950,7 +1969,7 @@ function prefillSec(vid){
 }
 
 /* ---------- MY WORK ---------- */
-function workItems(user){
+function workItemsBase(user){
   const items=[], add=(v,due,type,what,tab)=>items.push({v,due,type,what,tab});
   const isCISO=user===ROLE_USER.CISO, isMgr=user===ROLE_USER['TPRM Manager'];
   activeVendors().forEach(v=>{ norm(v); const d=derive(v), mine=v.assignedTo===user;
@@ -1983,8 +2002,8 @@ function renderMyWork(m){
   ${types.length?`<div class="steps" style="margin-top:12px">${types.map(t=>`<span>${esc(t)}: ${items.filter(i=>i.type===t).length}</span>`).join('')}</div>`:''}
   ${B.map(b=>by[b].length?`<div class="card" style="margin-top:16px"><h2><span class="pill">${dot(bc[b])}${b}</span> (${by[b].length})</h2>
     <table class="t" style="margin-top:8px"><thead><tr><th>Due</th><th>Type</th><th>Vendor</th><th>What</th><th></th></tr></thead><tbody>
-    ${by[b].map(i=>`<tr class="click" onclick="libTab='${i.tab}';location.hash='#library-${i.v.id}'"><td class="nowrap ${b==='Overdue'?'warn-text':''}">${fmt(i.due)}<div class="small muted">${days(i.due)<0?Math.abs(days(i.due))+' days late':days(i.due)===0?'today':'in '+days(i.due)+' days'}</div></td>
-      <td><span class="tag">${esc(i.type)}</span></td><td><b>${esc(i.v.name)}</b><div class="small muted">${esc(i.v.tier)} tier</div></td><td>${esc(i.what)}</td><td><span class="btn sm">Open →</span></td></tr>`).join('')}</tbody></table></div>`:'').join('')}
+    ${by[b].map(i=>`<tr class="click" onclick="${i.js||`libTab='${i.tab}';location.hash='#library-${i.v.id}'`}"><td class="nowrap ${b==='Overdue'?'warn-text':''}">${fmt(i.due)}<div class="small muted">${days(i.due)<0?Math.abs(days(i.due))+' days late':days(i.due)===0?'today':'in '+days(i.due)+' days'}</div></td>
+      <td><span class="tag">${esc(i.type)}</span></td><td><b>${esc(i.v.name)}</b><div class="small muted">${i.v.id?esc(i.v.tier)+' tier':'Program improvement'}</div></td><td>${esc(i.what)}</td><td><span class="btn sm">Open →</span></td></tr>`).join('')}</tbody></table></div>`:'').join('')}
   ${items.length?'':'<div class="empty" style="margin-top:16px">Nothing is waiting on you. Nice.</div>'}`;
 }
 function updateBadges(){ const el=$('#workCount'); if(!el||!DB) return; const n=workItems(DB.user).filter(i=>days(i.due)<=7).length; el.textContent=n||''; el.style.display=n?'':'none'; }
@@ -2062,7 +2081,7 @@ function spendScatter(D){
 }
 
 /* ---------- dashboard additions ---------- */
-function renderDashboard(m){
+function renderDashboardV3(m){
   renderDashboardBase(m);
   const V=activeVendors().map(norm), D=V.map(v=>({v,d:derive(v)})), ks=kriStatus();
   const red=ks.filter(k=>k.st==='red').length, amber=ks.filter(k=>k.st==='amber').length;
@@ -2167,6 +2186,11 @@ function buildPackagePdf(v){
   if(qn){ const r=qResult(v,qn); lay.heading('Questionnaire results');
     lay.para(`Sent ${fmt(qn.sent)}, reviewed ${fmt(qn.reviewed)}. ${qn.answered} of ${qn.total} answered; ${r.score??'—'}% favorable; ${r.mand.length} mandatory gap(s).`,{size:9});
     if(r.gaps.length) lay.table([{h:'ID',w:.08},{h:'Question',w:.5},{h:'Control',w:.1},{h:'Answer',w:.1},{h:'Comment',w:.22}],r.gaps.map(g=>[{t:g.q.id+(g.q.m?' *':''),bold:true},g.q.text,g.q.control||'—',{t:g.a,color:g.a==='No'||g.q.m?LATE:lay.INK},g.c||'']),L,lay.CW,{size:7.8}); }
+  { const cur=csfCurrent(v), fs=csfFunctionScores(cur), g=csfGaps(v,cur), t=csfTier(v);
+    lay.heading('NIST CSF 2.0 profile');
+    lay.para(`${tierName(t.tier)} (${t.calc?'calculated':'set by analyst'}: ${t.why}). ${g.filter(x=>x.met).length} of ${g.length} outcomes in the ${v.tier} target profile met at ${CSF_LEVELS[csfReq(v.tier)].toLowerCase()} or better.`,{size:9});
+    lay.table([{h:'Function',w:.3},{h:'Score',w:.2,align:'right'},{h:'Outcomes with evidence',w:.5}],fs.map(x=>[{t:CSF_FN[x.f][1],dot:scoreColor(x.score)},x.score==null?'—':x.score+'%',String(x.n)]),lay.L,lay.CW*0.7);
+    const gap=g.filter(x=>!x.met); if(gap.length) lay.table([{h:'Gap',w:.12},{h:'Outcome',w:.58},{h:'Current',w:.15},{h:'Target',w:.15}],gap.map(x=>[{t:x.id,bold:true},CSF_SUB[x.id],x.cur?CSF_LEVELS[x.cur.level]:{t:'No evidence',color:MUTED},CSF_LEVELS[x.req]]),L,lay.CW,{size:7.6}); }
   lay.heading('Plan of action and milestones (RMF A-6)');
   if(v.findings.length) lay.table([{h:'Finding',w:.4},{h:'Severity',w:.1},{h:'Opened',w:.12},{h:'Due',w:.12},{h:'Response',w:.13},{h:'Status',w:.13}],
     v.findings.slice().sort((a,b)=>(a.status==='Open'?0:1)-(b.status==='Open'?0:1)||a.due.localeCompare(b.due)).map(x=>[x.title,x.severity,fmt(x.opened),x.status==='Open'&&days(x.due)<0?{t:fmt(x.due),color:LATE,bold:true}:fmt(x.due),x.response,x.status]),L,lay.CW,{size:7.8});
@@ -2306,7 +2330,7 @@ function renderMethodology(m){
   const cellT=(i,txt)=>`<td style="background:color-mix(in srgb, ${RISK_COLOR[i]} 30%, transparent);text-align:center">${txt||LV[i]}</td>`;
   const mat=(rowsLabel,colsLabel,M)=>`<table class="t" style="max-width:720px"><thead><tr><th>${rowsLabel} ↓ / ${colsLabel} →</th>${LV.map(l=>`<th style="text-align:center">${l}</th>`).join('')}</tr></thead><tbody>${[4,3,2,1,0].map(r=>`<tr><td><b>${LV[r]}</b></td>${[0,1,2,3,4].map(c=>cellT(M[r][c])).join('')}</tr>`).join('')}</tbody></table>`;
   const sec=(id,t,body)=>`<div class="card" id="m-${id}" style="margin-top:16px"><h2>${t}</h2><div class="method">${body}</div></div>`;
-  const toc=[['tier','Tiering'],['risk','Risk assessment (SP 800-30)'],['sec','Security assessment (SP 800-53A)'],['quest','Questionnaire scoring'],['due','Due dates and triggers'],['find','Findings and exceptions'],['appr','Approvals (SP 800-37)'],['soc2','SOC 2 reviews'],['kri','Risk appetite'],['dq','Record completeness'],['src','Sources']];
+  const toc=[['tier','Tiering'],['risk','Risk assessment (SP 800-30)'],['sec','Security assessment (SP 800-53A)'],['quest','Questionnaire scoring'],['due','Due dates and triggers'],['find','Findings and exceptions'],['appr','Approvals (SP 800-37)'],['csf','NIST CSF 2.0'],['soc2','SOC 2 reviews'],['kri','Risk appetite'],['dq','Record completeness'],['src','Sources']];
   m.innerHTML=`<div class="page-head"><div><h1>Methodology</h1><p>How the workbench tiers vendors, rates risk, assesses controls and sets due dates. Every rule below is applied automatically elsewhere in the app.</p></div></div>
   <div class="steps">${toc.map(([k,t])=>`<span class="hlink" ${go(()=>document.getElementById('m-'+k).scrollIntoView({behavior:'smooth'}))}>${t}</span>`).join('')}</div>
   ${sec('tier','1. Tiering (RMF task C-2)',`<p>Six factors are scored 1 (low) to 4 (severe) at intake; the tier is calculated, not chosen.</p>
@@ -2330,12 +2354,16 @@ function renderMethodology(m){
     <li>Risk responses follow RMF R-3: mitigate, accept, transfer or avoid. <b>Accept</b> requires an exception with the gap, compensating controls, approver and an expiry of 12 months or less.</li></ul>`)}
   ${sec('appr','7. Approvals (RMF task R-4)',`<table class="t" style="max-width:640px"><thead><tr><th>Tier</th><th>Required sign-off</th></tr></thead><tbody><tr><td>${tierPill('Critical')}</td><td>Business owner and CISO</td></tr><tr><td>${tierPill('High')}</td><td>TPRM Manager and CISO</td></tr><tr><td>${tierPill('Moderate')} / ${tierPill('Low')}</td><td>TPRM Manager</td></tr></tbody></table>
     <p style="margin-top:8px">Any denial returns the vendor to remediation. When every step approves, the vendor moves to Monitor. Conditions are recorded with the decision.</p>`)}
-  ${sec('soc2','8. SOC 2 report reviews',`<p>A vendor's SOC 2 report is reviewed, not taken at face value. The app records the report type, period, service auditor, opinion, trust services categories in scope, exceptions, complementary user entity controls (CUECs) and subservice organizations, then flags:</p>
+  ${sec('csf','8. NIST CSF 2.0',`<p>CSF 2.0 sets the outcomes ("what"); SP 800-37, 800-30 and 800-53A supply the methods ("how"). The app uses CSF 2.0 three ways.</p>
+    <ul><li><b>Vendor scorecards.</b> Each questionnaire question and each assessed SP 800-53 control maps to a CSF 2.0 subcategory. An outcome's score is the average of its signals (favorable answer or satisfied control = 1, partial = 0.5, otherwise 0). At 85% or more it is <i>achieved</i>, at 50–84% <i>partially achieved</i>, and below 50% <i>not achieved</i>. Function scores average the assessed outcomes in each of the six Functions.</li>
+    <li><b>Target profiles and tiers.</b> Each vendor tier has a target profile: the outcomes it must meet and the level required (Critical and High: achieved; Moderate and Low: partially achieved). Unmet outcomes are gaps and can become POA&amp;M findings. A vendor's CSF Tier is calculated from target coverage: Tier 4 Adaptive at 95%+ with every function at 85%+, Tier 3 Repeatable at 80%+, Tier 2 Risk Informed at 50%+, else Tier 1 Partial. Analysts can override with a reason. This tier calculation is the app's own heuristic; NIST describes Tiers qualitatively.</li>
+    <li><b>Program self-assessment.</b> Our own C-SCRM program is assessed against GV.SC-01 to GV.SC-10 plus related outcomes (GV.OC-05, GV.RM-05, ID.AM-04, ID.RA-10, DE.CM-06, RS.MA-01, ID.IM-02), following NIST's C-SCRM Quick-Start Guide (SP 1305). Evidence percentages come from the app's data and suggest a tier; the owner sets current and target tiers, and gaps feed the improvement roadmap.</li></ul>`)}
+  ${sec('soc2','9. SOC 2 report reviews',`<p>A vendor's SOC 2 report is reviewed, not taken at face value. The app records the report type, period, service auditor, opinion, trust services categories in scope, exceptions, complementary user entity controls (CUECs) and subservice organizations, then flags:</p>
     <ul><li>Type 1 reports (they cover control design at a point in time, not operation over a period).</li><li>Periods that ended over 12 months ago, or over 3 months ago without a bridge letter.</li><li>Any opinion other than unqualified, any auditor exceptions, and any CUECs we do not operate.</li><li>Carve-out subservice organizations, whose controls the report excludes; they also appear as fourth parties.</li></ul>
     <p>An exception can be logged as a POA&amp;M finding against the mapped SP 800-53 control. Criteria are referenced by ID from the AICPA ${TSC_VERSION}; the descriptions in this app are our own summaries. <a href="${AICPA_TSC_URL}" target="_blank" rel="noopener noreferrer">Download the criteria from the AICPA</a>. SOC 2® is a registered trademark of the AICPA.</p>`)}
-  ${sec('kri','9. Risk appetite',`<table class="t" style="max-width:760px"><thead><tr><th>Key risk indicator</th><th>Green up to</th><th>Amber up to</th></tr></thead><tbody>${kriStatus().map(k=>`<tr><td>${esc(k.name)}</td><td>${k.g}${k.unit}</td><td>${k.a}${k.unit}</td></tr>`).join('')}</tbody></table><p class="small muted" style="margin-top:6px">Thresholds can be changed from the dashboard.</p>`)}
-  ${sec('dq','10. Record completeness',`<p>Score = share of ${completeness(DB.vendors[0]).total} checks met: website; vendor contact name, email and phone; internal owner and email; tiering intake; contract or MSA; risk assessment; security assessment; current evidence; business service linked; annual spend.</p>`)}
-  ${sec('src','11. Sources',`<ul><li><a href="${AICPA_TSC_URL}" target="_blank" rel="noopener noreferrer">AICPA ${TSC_VERSION}</a> (free account required)</li><li><a href="https://csrc.nist.gov/pubs/sp/800/30/r1/final" target="_blank" rel="noopener noreferrer">NIST SP 800-30 Rev. 1</a>, Guide for Conducting Risk Assessments</li>
+  ${sec('kri','10. Risk appetite',`<table class="t" style="max-width:760px"><thead><tr><th>Key risk indicator</th><th>Green up to</th><th>Amber up to</th></tr></thead><tbody>${kriStatus().map(k=>`<tr><td>${esc(k.name)}</td><td>${k.g}${k.unit}</td><td>${k.a}${k.unit}</td></tr>`).join('')}</tbody></table><p class="small muted" style="margin-top:6px">Thresholds can be changed from the dashboard.</p>`)}
+  ${sec('dq','11. Record completeness',`<p>Score = share of ${completeness(DB.vendors[0]).total} checks met: website; vendor contact name, email and phone; internal owner and email; tiering intake; contract or MSA; risk assessment; security assessment; current evidence; business service linked; annual spend.</p>`)}
+  ${sec('src','12. Sources',`<ul><li><a href="https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf" target="_blank" rel="noopener noreferrer">NIST CSWP 29</a>, The NIST Cybersecurity Framework (CSF) 2.0; <a href="https://csrc.nist.gov/pubs/sp/1305/final" target="_blank" rel="noopener noreferrer">NIST SP 1305</a>, CSF 2.0 Quick-Start Guide for C-SCRM; <a href="https://csrc.nist.gov/pubs/sp/1302/final" target="_blank" rel="noopener noreferrer">NIST SP 1302</a>, Using the CSF Tiers</li><li><a href="${AICPA_TSC_URL}" target="_blank" rel="noopener noreferrer">AICPA ${TSC_VERSION}</a> (free account required)</li><li><a href="https://csrc.nist.gov/pubs/sp/800/30/r1/final" target="_blank" rel="noopener noreferrer">NIST SP 800-30 Rev. 1</a>, Guide for Conducting Risk Assessments</li>
     <li><a href="https://csrc.nist.gov/pubs/sp/800/37/r2/final" target="_blank" rel="noopener noreferrer">NIST SP 800-37 Rev. 2</a>, Risk Management Framework</li><li><a href="https://csrc.nist.gov/pubs/sp/800/53/a/r5/final" target="_blank" rel="noopener noreferrer">NIST SP 800-53A Rev. 5</a>, Assessing Security and Privacy Controls</li>
     <li>Framework mappings on the Control Mapping page are a starting point; check them against current framework versions before relying on them in an audit.</li></ul>`)}`;
 }
@@ -2529,6 +2557,427 @@ function seedSoc2(db){
     });
   });
   db.audit.sort((a,b)=>a.ts.localeCompare(b.ts)); db.soc2Seeded=true; return db;
+}
+
+/* =====================================================================
+   NIST CSF 2.0: Core reference data, vendor scorecards and tiers (Phase 1),
+   target profiles and gap analysis (Phase 2), and a self-assessment of
+   our own C-SCRM program with a roadmap (Phase 3).
+   Core text from NIST CSWP 29 (CSF 2.0). NIST publications are U.S.
+   government works and not subject to copyright in the United States.
+   ===================================================================== */
+const CSF_URL = 'https://www.nist.gov/cyberframework';
+const CSF_FUNCS = [
+ ['GV','Govern',"The organization's cybersecurity risk management strategy, expectations, and policy are established, communicated, and monitored"],
+ ['ID','Identify',"The organization's current cybersecurity risks are understood"],
+ ['PR','Protect',"Safeguards to manage the organization's cybersecurity risks are used"],
+ ['DE','Detect','Possible cybersecurity attacks and compromises are found and analyzed'],
+ ['RS','Respond','Actions regarding a detected cybersecurity incident are taken'],
+ ['RC','Recover','Assets and operations affected by a cybersecurity incident are restored']];
+const CSF_CATS = [
+ ['GV.OC','Organizational Context',"The circumstances — mission, stakeholder expectations, dependencies, and legal, regulatory, and contractual requirements — surrounding the organization's cybersecurity risk management decisions are understood"],
+ ['GV.RM','Risk Management Strategy',"The organization's priorities, constraints, risk tolerance and appetite statements, and assumptions are established, communicated, and used to support operational risk decisions"],
+ ['GV.RR','Roles, Responsibilities, and Authorities','Cybersecurity roles, responsibilities, and authorities to foster accountability, performance assessment, and continuous improvement are established and communicated'],
+ ['GV.PO','Policy','Organizational cybersecurity policy is established, communicated, and enforced'],
+ ['GV.OV','Oversight','Results of organization-wide cybersecurity risk management activities and performance are used to inform, improve, and adjust the risk management strategy'],
+ ['GV.SC','Cybersecurity Supply Chain Risk Management','Cyber supply chain risk management processes are identified, established, managed, monitored, and improved by organizational stakeholders'],
+ ['ID.AM','Asset Management',"Assets (e.g., data, hardware software, systems, facilities, services, people) that enable the organization to achieve business purposes are identified and managed consistent with their relative importance to organizational objectives and the organization's risk strategy"],
+ ['ID.RA','Risk Assessment','The cybersecurity risk to the organization, assets, and individuals is understood by the organization'],
+ ['ID.IM','Improvement','Improvements to organizational cybersecurity risk management processes, procedures and activities are identified across all CSF Functions'],
+ ['PR.AA','Identity Management, Authentication, and Access Control','Access to physical and logical assets is limited to authorized users, services, and hardware, and is managed commensurate with the assessed risk of unauthorized access'],
+ ['PR.AT','Awareness and Training',"The organization's personnel are provided with cybersecurity awareness and training so that they can perform their cybersecurity-related tasks"],
+ ['PR.DS','Data Security',"Data are managed consistent with the organization's risk strategy to protect the confidentiality, integrity, and availability of information"],
+ ['PR.PS','Platform Security',"The hardware, software (e.g., firmware, operating systems, applications), and services of physical and virtual platforms are managed consistent with the organization's risk strategy to protect their confidentiality, integrity, and availability"],
+ ['PR.IR','Technology Infrastructure Resilience',"Security architectures are managed with the organization's risk strategy to protect asset confidentiality, integrity, and availability, and organizational resilience"],
+ ['DE.CM','Continuous Monitoring','Assets are monitored to find anomalies, indicators of compromise, and other potentially adverse events'],
+ ['DE.AE','Adverse Event Analysis','Anomalies, indicators of compromise, and other potentially adverse events are analyzed to characterize the events and detect cybersecurity incidents'],
+ ['RS.MA','Incident Management','Responses to detected cybersecurity incidents are managed'],
+ ['RS.AN','Incident Analysis','Investigations are conducted to ensure effective response and support forensics and recovery activities'],
+ ['RS.CO','Incident Response Reporting and Communication','Response activities are coordinated with internal and external stakeholders as required by laws, regulations, or policies'],
+ ['RS.MI','Incident Mitigation','Activities are performed to prevent expansion of an event and mitigate its effects'],
+ ['RC.RP','Incident Recovery Plan Execution','Restoration activities are performed to ensure operational availability of systems and services affected by cybersecurity incidents'],
+ ['RC.CO','Incident Recovery Communication','Restoration activities are coordinated with internal and external parties']];
+const CSF_SUBS = [
+ ['GV.OC-01','The organizational mission is understood and informs cybersecurity risk management'],
+ ['GV.OC-02','Internal and external stakeholders are understood, and their needs and expectations regarding cybersecurity risk management are understood and considered'],
+ ['GV.OC-03','Legal, regulatory, and contractual requirements regarding cybersecurity — including privacy and civil liberties obligations — are understood and managed'],
+ ['GV.OC-04','Critical objectives, capabilities, and services that stakeholders depend on or expect from the organization are understood and communicated'],
+ ['GV.OC-05','Outcomes, capabilities, and services that the organization depends on are understood and communicated'],
+ ['GV.RM-01','Risk management objectives are established and agreed to by organizational stakeholders'],
+ ['GV.RM-02','Risk appetite and risk tolerance statements are established, communicated, and maintained'],
+ ['GV.RM-03','Cybersecurity risk management activities and outcomes are included in enterprise risk management processes'],
+ ['GV.RM-04','Strategic direction that describes appropriate risk response options is established and communicated'],
+ ['GV.RM-05','Lines of communication across the organization are established for cybersecurity risks, including risks from suppliers and other third parties'],
+ ['GV.RM-06','A standardized method for calculating, documenting, categorizing, and prioritizing cybersecurity risks is established and communicated'],
+ ['GV.RM-07','Strategic opportunities (i.e., positive risks) are characterized and are included in organizational cybersecurity risk discussions'],
+ ['GV.RR-01','Organizational leadership is responsible and accountable for cybersecurity risk and fosters a culture that is risk-aware, ethical, and continually improving'],
+ ['GV.RR-02','Roles, responsibilities, and authorities related to cybersecurity risk management are established, communicated, understood, and enforced'],
+ ['GV.RR-03','Adequate resources are allocated commensurate with the cybersecurity risk strategy, roles, responsibilities, and policies'],
+ ['GV.RR-04','Cybersecurity is included in human resources practices'],
+ ['GV.PO-01','Policy for managing cybersecurity risks is established based on organizational context, cybersecurity strategy, and priorities and is communicated and enforced'],
+ ['GV.PO-02','Policy for managing cybersecurity risks is reviewed, updated, communicated, and enforced to reflect changes in requirements, threats, technology, and organizational mission'],
+ ['GV.OV-01','Cybersecurity risk management strategy outcomes are reviewed to inform and adjust strategy and direction'],
+ ['GV.OV-02','The cybersecurity risk management strategy is reviewed and adjusted to ensure coverage of organizational requirements and risks'],
+ ['GV.OV-03','Organizational cybersecurity risk management performance is measured and reviewed for adjustments needed'],
+ ['GV.SC-01','A cybersecurity supply chain risk management program, strategy, objectives, policies, and processes are established and agreed to by organizational stakeholders'],
+ ['GV.SC-02','Cybersecurity roles and responsibilities for suppliers, customers, and partners are established, communicated, and coordinated internally and externally'],
+ ['GV.SC-03','Cybersecurity supply chain risk management is integrated into cybersecurity and enterprise risk management, risk assessment, and improvement processes'],
+ ['GV.SC-04','Suppliers are known and prioritized by criticality'],
+ ['GV.SC-05','Requirements to address cybersecurity risks in supply chains are established, prioritized, and integrated into contracts and other types of agreements with suppliers and other relevant third parties'],
+ ['GV.SC-06','Planning and due diligence are performed to reduce risks before entering into formal supplier or other third-party relationships'],
+ ['GV.SC-07','The risks posed by a supplier, their products and services, and other third parties are understood, recorded, prioritized, assessed, responded to, and monitored over the course of the relationship'],
+ ['GV.SC-08','Relevant suppliers and other third parties are included in incident planning, response, and recovery activities'],
+ ['GV.SC-09','Supply chain security practices are integrated into cybersecurity and enterprise risk management programs, and their performance is monitored throughout the technology product and service life cycle'],
+ ['GV.SC-10','Cybersecurity supply chain risk management plans include provisions for activities that occur after the conclusion of a partnership or service agreement'],
+ ['ID.AM-01','Inventories of hardware managed by the organization are maintained'],
+ ['ID.AM-02','Inventories of software, services, and systems managed by the organization are maintained'],
+ ['ID.AM-03',"Representations of the organization's authorized network communication and internal and external network data flows are maintained"],
+ ['ID.AM-04','Inventories of services provided by suppliers are maintained'],
+ ['ID.AM-05','Assets are prioritized based on classification, criticality, resources, and impact on the mission'],
+ ['ID.AM-07','Inventories of data and corresponding metadata for designated data types are maintained'],
+ ['ID.AM-08','Systems, hardware, software, services, and data are managed throughout their life cycles'],
+ ['ID.RA-01','Vulnerabilities in assets are identified, validated, and recorded'],
+ ['ID.RA-02','Cyber threat intelligence is received from information sharing forums and sources'],
+ ['ID.RA-03','Internal and external threats to the organization are identified and recorded'],
+ ['ID.RA-04','Potential impacts and likelihoods of threats exploiting vulnerabilities are identified and recorded'],
+ ['ID.RA-05','Threats, vulnerabilities, likelihoods, and impacts are used to understand inherent risk and inform risk response prioritization'],
+ ['ID.RA-06','Risk responses are chosen, prioritized, planned, tracked, and communicated'],
+ ['ID.RA-07','Changes and exceptions are managed, assessed for risk impact, recorded, and tracked'],
+ ['ID.RA-08','Processes for receiving, analyzing, and responding to vulnerability disclosures are established'],
+ ['ID.RA-09','The authenticity and integrity of hardware and software are assessed prior to acquisition and use'],
+ ['ID.RA-10','Critical suppliers are assessed prior to acquisition'],
+ ['ID.IM-01','Improvements are identified from evaluations'],
+ ['ID.IM-02','Improvements are identified from security tests and exercises, including those done in coordination with suppliers and relevant third parties'],
+ ['ID.IM-03','Improvements are identified from execution of operational processes, procedures, and activities'],
+ ['ID.IM-04','Incident response plans and other cybersecurity plans that affect operations are established, communicated, maintained, and improved'],
+ ['PR.AA-01','Identities and credentials for authorized users, services, and hardware are managed by the organization'],
+ ['PR.AA-02','Identities are proofed and bound to credentials based on the context of interactions'],
+ ['PR.AA-03','Users, services, and hardware are authenticated'],
+ ['PR.AA-04','Identity assertions are protected, conveyed, and verified'],
+ ['PR.AA-05','Access permissions, entitlements, and authorizations are defined in a policy, managed, enforced, and reviewed, and incorporate the principles of least privilege and separation of duties'],
+ ['PR.AA-06','Physical access to assets is managed, monitored, and enforced commensurate with risk'],
+ ['PR.AT-01','Personnel are provided with awareness and training so that they possess the knowledge and skills to perform general tasks with security risks in mind'],
+ ['PR.AT-02','Individuals in specialized roles are provided with awareness and training so that they possess the knowledge and skills to perform relevant tasks with security risks in mind'],
+ ['PR.DS-01','The confidentiality, integrity, and availability of data-at-rest are protected'],
+ ['PR.DS-02','The confidentiality, integrity, and availability of data-in-transit are protected'],
+ ['PR.DS-10','The confidentiality, integrity, and availability of data-in-use are protected'],
+ ['PR.DS-11','Backups of data are created, protected, maintained, and tested'],
+ ['PR.PS-01','Configuration management practices are established and applied'],
+ ['PR.PS-02','Software is maintained, replaced, and removed commensurate with risk'],
+ ['PR.PS-03','Hardware is maintained, replaced, and removed commensurate with risk'],
+ ['PR.PS-04','Log records are generated and made available for continuous monitoring'],
+ ['PR.PS-05','Installation and execution of unauthorized software are prevented'],
+ ['PR.PS-06','Secure software development practices are integrated and their performance is monitored throughout the software development life cycle'],
+ ['PR.IR-01','Networks and environments are protected from unauthorized logical access and usage'],
+ ['PR.IR-02',"The organization's technology assets are protected from environmental threats"],
+ ['PR.IR-03','Mechanisms are implemented to achieve resilience requirements in normal and adverse situations'],
+ ['PR.IR-04','Adequate resource capacity to ensure availability is maintained'],
+ ['DE.CM-01','Networks and network services are monitored to find potentially adverse events'],
+ ['DE.CM-02','The physical environment is monitored to find potentially adverse events'],
+ ['DE.CM-03','Personnel activity and technology usage are monitored to find potentially adverse events'],
+ ['DE.CM-06','External service provider activities and services are monitored to find potentially adverse events'],
+ ['DE.CM-09','Computing hardware and software, runtime environments, and their data are monitored to find potentially adverse events'],
+ ['DE.AE-02','Potentially adverse events are analyzed to better understand associated activities'],
+ ['DE.AE-03','Information is correlated from multiple sources'],
+ ['DE.AE-04','The estimated impact and scope of adverse events are determined'],
+ ['DE.AE-06','Information on adverse events is provided to authorized staff and tools'],
+ ['DE.AE-07','Cyber threat intelligence and other contextual information are integrated into the analysis'],
+ ['DE.AE-08','Incidents are declared when adverse events meet the defined incident criteria'],
+ ['RS.MA-01','The incident response plan is executed in coordination with relevant third parties once an incident is declared'],
+ ['RS.MA-02','Incident reports are triaged and validated'],
+ ['RS.MA-03','Incidents are categorized and prioritized'],
+ ['RS.MA-04','Incidents are escalated or elevated as needed'],
+ ['RS.MA-05','The criteria for initiating incident recovery are applied'],
+ ['RS.AN-03','Analysis is performed to determine what has taken place during an incident and the root cause of the incident'],
+ ['RS.AN-06',"Actions performed during an investigation are recorded, and the records' integrity and provenance are preserved"],
+ ['RS.AN-07','Incident data and metadata are collected, and their integrity and provenance are preserved'],
+ ['RS.AN-08',"An incident's magnitude is estimated and validated"],
+ ['RS.CO-02','Internal and external stakeholders are notified of incidents'],
+ ['RS.CO-03','Information is shared with designated internal and external stakeholders'],
+ ['RS.MI-01','Incidents are contained'],
+ ['RS.MI-02','Incidents are eradicated'],
+ ['RC.RP-01','The recovery portion of the incident response plan is executed once initiated from the incident response process'],
+ ['RC.RP-02','Recovery actions are selected, scoped, prioritized, and performed'],
+ ['RC.RP-03','The integrity of backups and other restoration assets is verified before using them for restoration'],
+ ['RC.RP-04','Critical mission functions and cybersecurity risk management are considered to establish post-incident operational norms'],
+ ['RC.RP-05','The integrity of restored assets is verified, systems and services are restored, and normal operating status is confirmed'],
+ ['RC.RP-06','The criteria for determining the end of incident recovery are applied, and incident-related documentation is completed'],
+ ['RC.CO-03','Recovery activities and progress in restoring operational capabilities are communicated to designated internal and external stakeholders'],
+ ['RC.CO-04','Public updates on incident recovery are shared using approved methods and messaging']];
+const CSF_SUB = Object.fromEntries(CSF_SUBS.map(s=>[s[0],s[1]]));
+const CSF_CAT = Object.fromEntries(CSF_CATS.map(c=>[c[0],c]));
+const CSF_FN = Object.fromEntries(CSF_FUNCS.map(f=>[f[0],f]));
+const csfFn = id => id.slice(0,2);
+const CSF_TIERS = [[1,'Partial'],[2,'Risk Informed'],[3,'Repeatable'],[4,'Adaptive']];
+const tierName = t => t ? `Tier ${t} · ${CSF_TIERS[t-1][1]}` : 'Not rated';
+const CSF_LEVELS = ['Not achieved','Partially achieved','Achieved'];
+
+/* ---------- Phase 1: what in the app evidences each subcategory ---------- */
+// Questionnaire questions -> CSF 2.0 subcategories (the vendor's own posture)
+const QCSF = {'B-01':'GV.PO-01','B-02':'GV.RR-02','B-03':'ID.RA-05','B-04':'ID.IM-01','B-05':'ID.IM-01','B-06':'GV.OC-03','B-07':'GV.OC-03','B-08':'GV.OC-03',
+ 'B-09':'PR.PS-06','B-10':'GV.OC-03','B-11':'GV.SC-01','B-12':'GV.OC-03','B-13':'GV.RM-04','B-14':'GV.SC-05',
+ 'C-01':'PR.AA-03','C-02':'PR.AA-01','C-03':'PR.AA-05','C-04':'PR.AA-05','C-05':'PR.AA-05','C-06':'PR.IR-01','C-07':'PR.AA-05','C-08':'DE.CM-03','C-09':'ID.AM-02','C-10':'PR.PS-01','C-11':'PR.PS-04',
+ 'D-01':'PR.DS-02','D-02':'PR.DS-01','D-03':'PR.DS-01','D-04':'PR.DS-01','D-06':'PR.DS-01','D-07':'GV.SC-10','D-08':'PR.IR-01','D-09':'PR.PS-01','D-10':'PR.PS-01','D-11':'DE.CM-09',
+ 'E-01':'ID.RA-09','E-02':'ID.AM-02','E-03':'PR.PS-06','E-04':'ID.RA-09','E-05':'ID.RA-09','E-06':'ID.RA-08','E-07':'ID.RA-08','E-08':'PR.PS-02','E-09':'PR.PS-02','E-10':'ID.RA-01','E-11':'ID.IM-02',
+ 'F-01':'ID.IM-04','F-02':'RS.CO-02','F-03':'RS.MA-01','F-04':'ID.IM-03','F-05':'PR.IR-03','F-06':'ID.IM-02','F-07':'PR.DS-11','F-08':'PR.IR-03',
+ 'G-01':'GV.RR-04','G-02':'PR.AT-01','G-03':'PR.AT-02','G-04':'GV.RR-04','G-05':'GV.SC-04','G-06':'GV.SC-07','G-07':'GV.SC-05','G-08':'GV.SC-07'};
+const ctrlCsf = id => String((CTRL[id]&&CTRL[id].map[0])||'').split(',').map(x=>x.trim()).filter(x=>CSF_SUB[x]);
+const csfCtrls = sid => CONTROLS.filter(c=>ctrlCsf(c[0]).includes(sid)).map(c=>c[0]);
+const csfQs = sid => Object.keys(QCSF).filter(q=>QCSF[q]===sid);
+function csfSignals(v){
+  const m={}, add=(id,val,src)=>{ if(CSF_SUB[id]) (m[id]=m[id]||[]).push({val,src}); };
+  const sa=latest(v.secAssessments);
+  if(sa) sa.results.forEach(r=>ctrlCsf(r.id).forEach(id=>add(id,r.det==='S'?1:0,`${r.id} ${r.det==='S'?'satisfied':'other than satisfied'} (SP 800-53A, ${fmt(sa.date)})`)));
+  const qn=v.questionnaires.filter(q=>q.answers).sort((a,b)=>b.sent.localeCompare(a.sent))[0];
+  if(qn) QBANK.map(qInfo).forEach(q=>{ const sid=QCSF[q.id]; if(!sid||q.text_||q.info||!qApplies(v,q)) return; const r=qn.answers[q.id]; const f=r?qFav(q,r.a):null; if(f!=null) add(sid,f,`Questionnaire ${q.id}: ${r.a}`); });
+  const e=typeof latestSoc2==='function'?latestSoc2(v):null;
+  if(e&&e.soc2){ add('ID.IM-01',soc2Ok(e)?1:0.5,`SOC 2 review: ${e.soc2.conclusion}`); if(e.soc2.cuecs.length) add('GV.SC-02',e.soc2.cuecs.every(c=>c.inPlace)?1:0.5,'SOC 2 CUECs (shared responsibilities)'); }
+  return m;
+}
+function csfCurrent(v){
+  const out={};
+  Object.entries(csfSignals(v)).forEach(([id,arr])=>{ const s=arr.reduce((a,b)=>a+b.val,0)/arr.length; out[id]={score:s,level:s>=0.85?2:s>=0.5?1:0,sources:arr}; });
+  return out;
+}
+function csfFunctionScores(cur){
+  return CSF_FUNCS.map(([f])=>{ const xs=Object.entries(cur).filter(([id])=>csfFn(id)===f).map(([,x])=>x.score); return {f, n:xs.length, score:xs.length?Math.round(100*xs.reduce((a,b)=>a+b,0)/xs.length):null}; });
+}
+
+/* ---------- Phase 2: target profiles, gaps and vendor tiers ---------- */
+const CSF_TARGET_DEFAULT = (()=>{ const low=['GV.PO-01','GV.RR-04','PR.AA-03','PR.DS-02','PR.AT-01','RS.CO-02'];
+  const mod=[...low,'PR.AA-01','PR.AA-05','PR.DS-01','PR.DS-11','ID.RA-01','PR.PS-02','ID.IM-01','ID.IM-04','GV.SC-04','GV.SC-07'];
+  const high=[...mod,'GV.OC-03','GV.SC-01','GV.SC-05','GV.SC-10','PR.AT-02','PR.PS-01','PR.PS-04','PR.IR-01','PR.IR-03','ID.RA-08','ID.IM-02','RS.MA-01'];
+  const crit=[...high,'ID.RA-09','ID.AM-02','PR.PS-06','DE.CM-09','GV.SC-06','GV.SC-08','GV.SC-09','GV.RM-04'];
+  return {Low:low,Moderate:mod,High:high,Critical:crit}; })();
+const CSF_LEVEL_DEFAULT = {Critical:2,High:2,Moderate:1,Low:1};
+const csfTarget = tier => (DB.csf&&DB.csf.targets&&DB.csf.targets[tier])||CSF_TARGET_DEFAULT[tier]||[];
+const csfReq = tier => (DB.csf&&DB.csf.levels&&DB.csf.levels[tier]!=null)?DB.csf.levels[tier]:CSF_LEVEL_DEFAULT[tier];
+function csfGaps(v,cur){
+  cur=cur||csfCurrent(v); const req=csfReq(v.tier);
+  return csfTarget(v.tier).map(id=>{ const c=cur[id]; return {id, cur:c, req, met:!!c&&c.level>=req, noEvidence:!c}; });
+}
+function csfTier(v){
+  norm(v); if(v.csfTierOverride) return {tier:v.csfTierOverride.tier,calc:false,why:v.csfTierOverride.why};
+  const cur=csfCurrent(v), g=csfGaps(v,cur), fs=csfFunctionScores(cur).filter(x=>x.score!=null);
+  if(!Object.keys(cur).length) return {tier:null,calc:true,why:'No questionnaire answers or security assessment yet'};
+  const met=g.length?g.filter(x=>x.met).length/g.length:0, minF=fs.length?Math.min(...fs.map(x=>x.score)):0;
+  const tier = met>=0.95&&minF>=85 ? 4 : met>=0.8 ? 3 : met>=0.5 ? 2 : 1;
+  return {tier,calc:true,why:`${Math.round(met*100)}% of the ${v.tier} target profile met; weakest function ${minF}%`};
+}
+function csfCreateFindings(vid){
+  const v=V_(vid), g=csfGaps(v).filter(x=>!x.met); let n=0;
+  g.forEach(x=>{ if(v.findings.some(f=>f.status==='Open'&&f.csf===x.id)) return;
+    const ctl=csfCtrls(x.id)[0]||'SA-09';
+    const f=makeFinding(v,{id:'CSF',date:iso(TODAY)},ctl,`CSF 2.0 ${x.id} gap: ${x.cur?CSF_LEVELS[x.cur.level].toLowerCase():'no evidence'}, target ${CSF_LEVELS[x.req].toLowerCase()}`,false);
+    f.csf=x.id; f.source='CSF gap analysis'; v.findings.push(f); n++; });
+  act(v,`CSF 2.0 gap analysis: ${n} finding(s) created for unmet target outcomes.`); save(); toast(`${n} finding(s) created`); route();
+}
+function csfTierForm(vid){
+  const v=norm(V_(vid)), t=csfTier(v);
+  openModal(`<h2>CSF 2.0 tier · ${esc(v.name)}</h2><p class="muted small">Tiers characterize the rigor of cybersecurity risk management practices. The app calculates a tier from how much of the vendor's target profile is met; you can override it with a reason.</p>
+  <div class="form"><label>Tier<select id="ct_t"><option value="">Use calculated tier${t.calc&&t.tier?` (${tierName(t.tier)})`:''}</option>${CSF_TIERS.map(([n,l])=>`<option value="${n}" ${v.csfTierOverride&&v.csfTierOverride.tier===n?'selected':''}>Tier ${n} · ${l}</option>`).join('')}</select></label>
+  <label>Reason for override<input id="ct_w" value="${esc(v.csfTierOverride?v.csfTierOverride.why:'')}"></label></div>
+  <div class="modal-foot"><button class="btn" onclick="closeModal()">Cancel</button><button class="btn primary" id="ct_ok">Save</button></div>`);
+  $('#ct_ok').onclick=()=>{ const n=+fv('ct_t'); if(n&&!fv('ct_w')){ $('#ct_w').focus(); return; }
+    v.csfTierOverride=n?{tier:n,why:fv('ct_w'),by:DB.user,date:iso(TODAY)}:null; act(v,n?`CSF 2.0 tier set to ${tierName(n)}: ${fv('ct_w')}`:'CSF 2.0 tier override removed; using calculated tier.'); save(); closeModal(); route(); };
+}
+const lvlPill = (c,req) => !c ? `<span class="pill">${dot('var(--s-none)')}No evidence</span>` : `<span class="pill">${dot(c.level>=req?'var(--s-good)':c.level===1?'var(--s-warn)':'var(--s-crit)')}${CSF_LEVELS[c.level]}</span>`;
+const scoreColor = s => s==null?'var(--grid)':s>=85?'var(--s-good)':s>=50?'var(--s-warn)':'var(--s-crit)';
+
+/* ---------- vendor CSF tab ---------- */
+function libCsf(v,d){
+  norm(v); const cur=csfCurrent(v), fs=csfFunctionScores(cur), g=csfGaps(v,cur), t=csfTier(v), req=csfReq(v.tier);
+  const met=g.filter(x=>x.met).length, open=g.filter(x=>!x.met);
+  const others=Object.keys(cur).filter(id=>!g.some(x=>x.id===id)).sort();
+  const row=(id,c,rq,inT)=>`<tr><td class="nowrap"><b>${id}</b></td><td class="small">${esc(CSF_SUB[id])}</td><td>${lvlPill(c,rq)}</td>${inT?`<td class="small">${CSF_LEVELS[rq]}</td>`:''}<td class="small muted">${c?c.sources.map(s=>esc(s.src)).join('<br>'):'Not covered by answers or assessment'}</td></tr>`;
+  return `<p class="sub">How this vendor's own practices measure against NIST CSF 2.0 outcomes, built from its questionnaire answers, latest SP 800-53A assessment and SOC 2 review. The ${esc(v.tier)} target profile requires ${g.length} outcomes at <b>${CSF_LEVELS[req].toLowerCase()}</b>.</p>
+  <div class="grid g-3" style="margin-top:8px">
+    <div class="card"><h2>CSF tier</h2><div class="kpi"><div class="value" style="font-size:22px">${tierName(t.tier)}</div><div class="note">${t.calc?'Calculated: ':'Override: '}${esc(t.why)}</div></div><button class="btn sm" style="margin-top:8px" onclick="csfTierForm('${v.id}')">${t.calc?'Override tier':'Edit override'}</button></div>
+    <div class="card"><h2>Target profile</h2><div class="kpi"><div class="value">${met} of ${g.length}</div><div class="note">outcomes met · ${open.length} gap(s)${open.filter(x=>x.noEvidence).length?`, ${open.filter(x=>x.noEvidence).length} with no evidence`:''}</div></div>
+      ${open.length?`<button class="btn sm primary" style="margin-top:8px" onclick="csfCreateFindings('${v.id}')">Create findings for gaps</button>`:''}</div>
+    <div class="card"><h2>Function scores</h2><p class="sub">Average across assessed outcomes</p>${hbar(fs.filter(x=>x.score!=null).map(x=>({label:CSF_FN[x.f][1],value:x.score,color:scoreColor(x.score),tip:`${CSF_FN[x.f][1]}: ${x.score}% across ${x.n} outcome(s)`})),{title:'CSF function scores',labelW:80,W:380})}${fs.some(x=>x.score==null)?`<p class="small muted">No evidence yet: ${fs.filter(x=>x.score==null).map(x=>CSF_FN[x.f][1]).join(', ')}</p>`:''}</div>
+  </div>
+  <div class="section-title" style="margin-top:18px">Gap analysis: ${esc(v.tier)} target profile (current vs target)</div>
+  <div class="tbl-wrap" style="max-height:none"><table class="t"><thead><tr><th>Outcome</th><th>Description</th><th>Current</th><th>Target</th><th>Evidence</th></tr></thead><tbody>
+  ${g.slice().sort((a,b)=>(a.met?1:0)-(b.met?1:0)||a.id.localeCompare(b.id)).map(x=>row(x.id,x.cur,x.req,true)).join('')}</tbody></table></div>
+  ${others.length?`<details style="margin-top:14px"><summary style="cursor:pointer;font-weight:600">Other outcomes with evidence (${others.length}, not in the target profile)</summary>
+  <table class="t" style="margin-top:8px"><thead><tr><th>Outcome</th><th>Description</th><th>Current</th><th>Evidence</th></tr></thead><tbody>${others.map(id=>row(id,cur[id],2,false)).join('')}</tbody></table></details>`:''}`;
+}
+
+/* ---------- Phase 3: our C-SCRM program against CSF 2.0 ---------- */
+const PROGRAM_OUTCOMES = ['GV.SC-01','GV.SC-02','GV.SC-03','GV.SC-04','GV.SC-05','GV.SC-06','GV.SC-07','GV.SC-08','GV.SC-09','GV.SC-10','GV.OC-05','GV.RM-05','ID.AM-04','ID.RA-10','DE.CM-06','RS.MA-01','ID.IM-02'];
+const ACTION_HINT = {'GV.SC-01':'Have the risk committee approve the TPRM policy and risk appetite thresholds','GV.SC-02':'Name an owner and analyst for every vendor; confirm CUECs are assigned',
+ 'GV.SC-03':'Report vendor KRIs to the enterprise risk committee every quarter','GV.SC-04':'Finish tiering intake for untiered vendors','GV.SC-05':'Amend agreements missing required clauses at renewal',
+ 'GV.SC-06':'Require a reviewed questionnaire before any Critical or High approval','GV.SC-07':'Clear overdue reassessments and past-due findings','GV.SC-08':'Run a joint incident tabletop with Critical vendors',
+ 'GV.SC-09':'Refresh expired evidence and automate expiry reminders','GV.SC-10':'Add data return and transition terms to the contract template','GV.OC-05':'Link every business service to the vendors it depends on',
+ 'GV.RM-05':'Publish an escalation path for supplier risks to the CISO','ID.AM-04':'Record the services each vendor provides','ID.RA-10':'Block contract signature until due diligence is complete for Critical vendors',
+ 'DE.CM-06':'Subscribe to security advisories for Critical vendor products','RS.MA-01':'Add vendor contacts to the incident response plan','ID.IM-02':'Review SOC 2 reports and penetration tests on receipt'};
+function progMetric(id){
+  const V=activeVendors(), D=V.map(v=>({v,d:derive(v)})), pct=(n,t)=>t?Math.round(100*n/t):null, CH=D.filter(x=>['Critical','High'].includes(x.v.tier));
+  const ans=(x,q)=>{ const a=typeof ansOf==='function'?ansOf(x.v,q):null; return a; };
+  switch(id){
+    case 'GV.SC-01':{ const ks=kriStatus(), r=ks.filter(k=>k.st==='red').length; return {pct:pct(ks.length-r,ks.length),text:`Methodology, tiering rules and ${ks.length} risk appetite KRIs defined; ${r} KRI(s) outside appetite`}; }
+    case 'GV.SC-02':{ const n=V.filter(v=>v.owner&&v.owner.name&&v.assignedTo).length; return {pct:pct(n,V.length),text:`${n} of ${V.length} vendors have a named internal owner and analyst; approvals routed by tier`}; }
+    case 'GV.SC-03':{ const n=D.filter(x=>x.d.risk!=null).length; return {pct:pct(n,V.length),text:`${n} of ${V.length} vendors have an SP 800-30 risk rating feeding the enterprise dashboard`}; }
+    case 'GV.SC-04':{ const n=V.filter(v=>v.intake).length; return {pct:pct(n,V.length),text:`${n} of ${V.length} vendors tiered by criticality`}; }
+    case 'GV.SC-05':{ const ds=V.flatMap(v=>v.documents.filter(x=>x.clauses)), n=ds.filter(x=>!x.clauses.includes(false)).length; return {pct:pct(n,ds.length),text:`${n} of ${ds.length} contract-type agreements contain every required clause`}; }
+    case 'GV.SC-06':{ const n=CH.filter(x=>x.d.q&&x.d.q.reviewed).length; return {pct:pct(n,CH.length),text:`${n} of ${CH.length} Critical and High vendors had a reviewed due diligence questionnaire`}; }
+    case 'GV.SC-07':{ const n=D.filter(x=>x.d.risk!=null&&!x.d.overdue).length; return {pct:pct(n,V.length),text:`${n} of ${V.length} vendors have a current risk assessment (not overdue)`}; }
+    case 'GV.SC-08':{ const w=D.filter(x=>ans(x,'F-02')); const n=w.filter(x=>ans(x,'F-02')==='Yes'&&['Yes','N/A',null].includes(ans(x,'F-03'))).length; return {pct:pct(n,w.length),text:`${n} of ${w.length} vendors commit to 72-hour notice and joint incident response (F-02, F-03)`}; }
+    case 'GV.SC-09':{ const ev=V.flatMap(v=>v.evidence), n=ev.filter(e=>evState(e)!=='Expired').length; return {pct:pct(n,ev.length),text:`${n} of ${ev.length} evidence items current; ${V.reduce((a,v)=>a+v.events.length,0)} monitoring events logged`}; }
+    case 'GV.SC-10':{ const ds=V.flatMap(v=>v.documents.filter(x=>x.clauses)), n=ds.filter(x=>x.clauses[4]).length; return {pct:pct(n,ds.length),text:`${n} of ${ds.length} agreements require data return or destruction; offboarding checklist in use`}; }
+    case 'GV.OC-05':{ const S=DB.services||[], n=S.filter(s=>V.some(v=>norm(v).services.includes(s.id))).length; return {pct:pct(n,S.length),text:`${n} of ${S.length} business services mapped to the vendors they depend on`}; }
+    case 'GV.RM-05':{ return {pct:DB.kri?100:0,text:'Risk appetite thresholds set; supplier KRIs shown on the dashboard and in the executive summary'}; }
+    case 'ID.AM-04':{ const n=V.filter(v=>norm(v).services.length).length; return {pct:pct(n,V.length),text:`${n} of ${V.length} vendors linked to the services they provide`}; }
+    case 'ID.RA-10':{ const C=D.filter(x=>x.v.tier==='Critical'), n=C.filter(x=>x.d.sa).length; return {pct:pct(n,C.length),text:`${n} of ${C.length} Critical vendors have a completed security assessment`}; }
+    case 'DE.CM-06':{ const n=CH.filter(x=>!x.d.overdue&&!x.d.evExpired).length; return {pct:pct(n,CH.length),text:`${n} of ${CH.length} Critical and High vendors monitored with current evidence and assessments`}; }
+    case 'RS.MA-01':{ const w=D.filter(x=>ans(x,'F-03')&&ans(x,'F-03')!=='N/A'); const n=w.filter(x=>ans(x,'F-03')==='Yes').length; return {pct:pct(n,w.length),text:`${n} of ${w.length} vendors agree to coordinate incident response with us (F-03)`}; }
+    case 'ID.IM-02':{ const s=V.flatMap(v=>v.evidence.filter(isSoc2)), n=s.filter(e=>e.soc2).length; return {pct:pct(n,s.length),text:`${n} of ${s.length} SOC 2 reports reviewed; pen test summaries collected for Critical and High vendors`}; }
+  }
+  return {pct:null,text:''};
+}
+const suggestTier = p => p==null ? null : p>=80 ? 3 : p>=50 ? 2 : 1;
+function seedCsf(){
+  const outcomes={}, actions=[];
+  PROGRAM_OUTCOMES.forEach((id,i)=>{ const s=suggestTier(progMetric(id).pct)||1;
+    outcomes[id]={cur:s,tgt:['GV.SC-04','GV.SC-07','ID.RA-10'].includes(id)?4:3,owner:['GV.RM-05','RS.MA-01','GV.SC-03'].includes(id)?'Jan Levinson (CISO)':'Michael Scott (TPRM Manager)',notes:''}; });
+  PROGRAM_OUTCOMES.filter(id=>outcomes[id].cur<outcomes[id].tgt).forEach((id,i)=>actions.push({id:uid('R'),outcome:id,action:ACTION_HINT[id],owner:outcomes[id].owner,due:off(12+i*21),status:i%3===0?'In progress':'Not started'}));
+  DB.csf={targets:JSON.parse(JSON.stringify(CSF_TARGET_DEFAULT)),levels:{...CSF_LEVEL_DEFAULT},program:{outcomes,actions,assessed:iso(TODAY),by:'Michael Scott (TPRM Manager)'}};
+  act(null,'NIST CSF 2.0 profiles and program self-assessment initialized.');
+}
+
+/* ---------- CSF page ---------- */
+let csfTab='portfolio', csfQ='';
+function renderCsf(m){
+  GO={}; goN=0;
+  const tabs=[['portfolio','Vendor portfolio'],['targets','Target profiles'],['program','Program self-assessment'],['core','CSF 2.0 Core']];
+  m.innerHTML=`<div class="page-head"><div><h1>NIST CSF 2.0</h1><p>Vendor posture against CSF 2.0 outcomes, target profiles by tier, and a self-assessment of our own supply chain risk program (GV.SC).</p></div></div>
+  <div class="tabs" style="margin-top:0">${tabs.map(([k,l])=>`<button class="tab ${csfTab===k?'active':''}" data-c="${k}">${l}</button>`).join('')}</div><div id="csfBody"></div>`;
+  m.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{csfTab=b.dataset.c;renderCsf(m);});
+  const body=$('#csfBody');
+  if(csfTab==='targets') body.innerHTML=csfTargetsHtml();
+  else if(csfTab==='program') body.innerHTML=csfProgramHtml();
+  else if(csfTab==='core') body.innerHTML=csfCoreHtml();
+  else body.innerHTML=csfPortfolioHtml();
+  if(csfTab==='targets'){ body.querySelectorAll('input[data-tg]').forEach(c=>c.onchange=()=>{ const [tier,id]=c.dataset.tg.split('|'); const arr=DB.csf.targets[tier]; if(c.checked){ if(!arr.includes(id)) arr.push(id); } else DB.csf.targets[tier]=arr.filter(x=>x!==id);
+      act(null,`CSF 2.0 ${tier} target profile: ${id} ${c.checked?'added':'removed'}.`); save(); });
+    body.querySelectorAll('select[data-lv]').forEach(s=>s.onchange=()=>{ DB.csf.levels[s.dataset.lv]=+s.value; act(null,`CSF 2.0 ${s.dataset.lv} target level set to ${CSF_LEVELS[+s.value]}.`); save(); renderCsf(m); });
+    $('#tgReset').onclick=()=>{ DB.csf.targets=JSON.parse(JSON.stringify(CSF_TARGET_DEFAULT)); DB.csf.levels={...CSF_LEVEL_DEFAULT}; act(null,'CSF 2.0 target profiles reset to defaults.'); save(); renderCsf(m); }; }
+  if(csfTab==='program'){ body.querySelectorAll('[data-po]').forEach(el=>el.onchange=()=>{ const [id,k]=el.dataset.po.split('|'); const o=DB.csf.program.outcomes[id]; const val=k==='cur'||k==='tgt'?+el.value:el.value;
+      o[k]=val; DB.csf.program.assessed=iso(TODAY); DB.csf.program.by=DB.user; act(null,`CSF 2.0 program ${id} ${k==='cur'?'current tier':k==='tgt'?'target tier':k} set to ${k==='cur'||k==='tgt'?tierName(val):val}.`); save(); if(k==='cur'||k==='tgt') renderCsf(m); });
+    body.querySelectorAll('[data-ra]').forEach(el=>el.onchange=()=>{ const [rid,k]=el.dataset.ra.split('|'); const a=DB.csf.program.actions.find(x=>x.id===rid); a[k]=el.value; act(null,`Roadmap action (${a.outcome}) ${k} set to ${el.value}.`); save(); if(k==='status') renderCsf(m); });
+    $('#raAdd').onclick=()=>roadmapForm(); $('#progCsv').onclick=()=>download(`csf-program-profile-${iso(TODAY)}.csv`,toCsv(['Outcome','Description','Evidence from the app','Suggested tier','Current tier','Target tier','Owner','Notes'],PROGRAM_OUTCOMES.map(id=>{const o=DB.csf.program.outcomes[id],mt=progMetric(id);return [id,CSF_SUB[id],mt.text,suggestTier(mt.pct)||'',o.cur,o.tgt,o.owner,o.notes];}))); }
+  if(csfTab==='core'){ $('#coreQ').oninput=e=>{ csfQ=e.target.value; body.innerHTML=csfCoreHtml(); $('#coreQ').focus(); const v=$('#coreQ'); v.setSelectionRange(v.value.length,v.value.length); renderCsfCoreBind(); }; renderCsfCoreBind(); }
+  if(csfTab==='portfolio') $('#csfCsv').onclick=()=>download(`csf-vendor-portfolio-${iso(TODAY)}.csv`,toCsv(['Vendor','Tier (criticality)','CSF tier',...CSF_FUNCS.map(f=>f[1]+' %'),'Target outcomes met','Target outcomes'],activeVendors().map(v=>{const cur=csfCurrent(v),fs=csfFunctionScores(cur),g=csfGaps(v,cur),t=csfTier(v);return [v.name,v.tier,t.tier||'',...fs.map(x=>x.score??''),g.filter(x=>x.met).length,g.length];})));
+}
+function renderCsfCoreBind(){ const q=$('#coreQ'); if(q) q.oninput=e=>{ csfQ=e.target.value; $('#csfBody').innerHTML=csfCoreHtml(); const v=$('#coreQ'); v.focus(); v.setSelectionRange(v.value.length,v.value.length); renderCsfCoreBind(); }; }
+function csfPortfolioHtml(){
+  const V=activeVendors().map(norm), rows=V.map(v=>{ const cur=csfCurrent(v), fs=csfFunctionScores(cur), g=csfGaps(v,cur), t=csfTier(v); return {v,fs,g,t,met:g.filter(x=>x.met).length}; });
+  const avg=CSF_FUNCS.map(([f],i)=>{ const xs=rows.map(r=>r.fs[i].score).filter(x=>x!=null); return {f,score:xs.length?Math.round(xs.reduce((a,b)=>a+b,0)/xs.length):null,n:xs.length}; });
+  const tiers=[1,2,3,4].map(n=>rows.filter(r=>r.t.tier===n).length);
+  return `<div class="grid g-2">
+    <div class="card"><h2>Average score by function</h2><p class="sub">Across vendors with evidence for each function</p>${hbar(avg.filter(a=>a.score!=null).map(a=>({label:CSF_FN[a.f][1],value:a.score??0,color:scoreColor(a.score),tip:`${CSF_FN[a.f][1]}: ${a.score??'—'}% average across ${a.n} vendor(s)`})),{title:'Average CSF function score',labelW:80})}${avg.some(a=>a.score==null)?`<p class="small muted">No vendor evidence yet for ${avg.filter(a=>a.score==null).map(a=>CSF_FN[a.f][1]).join(', ')}. </p>`:''}</div>
+    <div class="card"><h2>Vendors by CSF tier</h2><p class="sub">Calculated from target profile coverage, or set by an analyst</p>${hbar([...CSF_TIERS.map(([n,l],i)=>({label:`Tier ${n} · ${l}`,value:tiers[i],color:'var(--bar)'})).reverse(),{label:'Not rated',value:rows.filter(r=>!r.t.tier).length,color:'var(--grid)'}],{title:'Vendors by CSF tier',labelW:150})}</div></div>
+  <div class="card" style="margin-top:16px"><div class="card-head"><h2>Vendor scorecards</h2><button class="btn sm" id="csfCsv">Export CSV</button></div><p class="sub">Function scores (% of assessed outcomes achieved) and target profile coverage. Click a vendor for its gap analysis.</p>
+  <div class="tbl-wrap" style="max-height:none"><table class="t"><thead><tr><th class="stick" style="z-index:2">Vendor</th><th>CSF tier</th>${CSF_FUNCS.map(f=>`<th style="text-align:center" title="${esc(f[2])}">${f[1]}</th>`).join('')}<th>Target met</th></tr></thead><tbody>
+  ${rows.sort((a,b)=>TIER_IDX[b.v.tier]-TIER_IDX[a.v.tier]||a.v.name.localeCompare(b.v.name)).map(r=>`<tr class="click" onclick="libTab='csf';location.hash='#library-${r.v.id}'"><td class="stick"><b>${esc(r.v.name)}</b><div class="small muted">${esc(r.v.tier)} tier</div></td><td class="nowrap small">${tierName(r.t.tier)}${r.t.calc?'':' *'}</td>
+    ${r.fs.map(x=>`<td style="text-align:center"><span class="cell-score" style="background:color-mix(in srgb, ${scoreColor(x.score)} 28%, transparent)" title="${x.n} outcome(s) with evidence">${x.score==null?'—':x.score+'%'}</span></td>`).join('')}
+    <td class="nowrap ${r.met<r.g.length?'warn-text':''}">${r.met} of ${r.g.length}</td></tr>`).join('')}</tbody></table></div>
+  <p class="small muted" style="margin-top:8px">* Tier set by an analyst. Scores come from questionnaire answers, SP 800-53A results mapped to CSF outcomes, and SOC 2 reviews; "—" means no evidence for that function.</p></div>`;
+}
+function csfTargetsHtml(){
+  const T=['Low','Moderate','High','Critical'];
+  const ids=CSF_SUBS.map(s=>s[0]).filter(id=>csfCtrls(id).length||csfQs(id).length||T.some(t=>csfTarget(t).includes(id)));
+  return `<p class="sub">Which CSF 2.0 outcomes each vendor tier must meet, and at what level. Only outcomes the app can measure (through questionnaire answers or mapped controls) are listed. Changes apply to every vendor's gap analysis immediately.</p>
+  <div class="btn-row" style="margin:8px 0 12px">${T.map(t=>`<label class="small" style="display:flex;gap:6px;align-items:center">${tierPill(t)} requires <select data-lv="${t}">${CSF_LEVELS.slice(1).map((l,i)=>`<option value="${i+1}" ${csfReq(t)===i+1?'selected':''}>${l}</option>`).join('')}</select></label>`).join('')}<button class="btn sm" id="tgReset" style="margin-left:auto">Restore defaults</button></div>
+  <div class="tbl-wrap"><table class="t"><thead><tr><th class="stick" style="z-index:2">Outcome</th><th>Description</th><th>Measured by</th>${T.map(t=>`<th style="text-align:center">${t}<div class="small muted">${csfTarget(t).length}</div></th>`).join('')}</tr></thead><tbody>
+  ${ids.map(id=>`<tr><td class="stick nowrap"><b>${id}</b></td><td class="small">${esc(CSF_SUB[id])}</td><td class="small muted">${[...csfCtrls(id),...csfQs(id)].join(', ')||'—'}</td>${T.map(t=>`<td style="text-align:center"><input type="checkbox" class="cbx" data-tg="${t}|${id}" ${csfTarget(t).includes(id)?'checked':''} aria-label="${t} requires ${id}"></td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+}
+function csfProgramHtml(){
+  const P=DB.csf.program, rows=PROGRAM_OUTCOMES.map(id=>({id,o:P.outcomes[id],m:progMetric(id)}));
+  const avgC=(rows.reduce((a,r)=>a+r.o.cur,0)/rows.length).toFixed(1), avgT=(rows.reduce((a,r)=>a+r.o.tgt,0)/rows.length).toFixed(1), gaps=rows.filter(r=>r.o.cur<r.o.tgt).length;
+  const A=P.actions.slice().sort((a,b)=>(a.status==='Done')-(b.status==='Done')||a.due.localeCompare(b.due));
+  return `<p class="sub">Our own third-party risk program assessed against the CSF 2.0 supply chain outcomes (GV.SC-01 to GV.SC-10) and the related outcomes NIST's C-SCRM Quick-Start Guide (SP 1305) points to elsewhere in the Core. Evidence is calculated from data in this app; tiers are set by the program owner.</p>
+  <div class="grid g-kpi" style="grid-template-columns:repeat(4,minmax(0,1fr));margin-top:8px">
+    <div class="card kpi"><div class="label">Average current tier</div><div class="value">${avgC}</div><div class="note">across ${rows.length} outcomes</div></div>
+    <div class="card kpi"><div class="label">Average target tier</div><div class="value">${avgT}</div><div class="note">set by the program owner</div></div>
+    <div class="card kpi"><div class="label">Outcomes below target</div><div class="value">${gaps}</div><div class="note">feed the roadmap</div></div>
+    <div class="card kpi"><div class="label">Roadmap actions open</div><div class="value">${A.filter(a=>a.status!=='Done').length}</div><div class="note">${A.filter(a=>a.status!=='Done'&&days(a.due)<0).length} past due</div></div></div>
+  <div class="card" style="margin-top:16px"><div class="card-head"><h2>Current vs target profile</h2><button class="btn sm" id="progCsv">Export CSV</button></div><p class="sub">Last updated ${fmt(P.assessed)} by ${esc(P.by)}. Orange = current tier, blue = target.</p>${programChart(rows)}</div>
+  <div class="card" style="margin-top:16px"><h2>Outcome detail</h2><p class="sub">Suggested tier from the app's evidence: 80% or more = Tier 3, 50–79% = Tier 2, under 50% = Tier 1. Tier 4 (Adaptive) is a judgment the owner makes.</p>
+  <div class="tbl-wrap" style="max-height:none"><table class="t"><thead><tr><th>Outcome</th><th>Evidence from the app</th><th>Suggested</th><th>Current</th><th>Target</th><th>Owner</th><th>Notes</th></tr></thead><tbody>
+  ${rows.map(r=>`<tr><td style="min-width:240px"><b>${r.id}</b><div class="small muted">${esc(CSF_SUB[r.id])}</div></td><td class="small">${esc(r.m.text)}${r.m.pct!=null?` <b>(${r.m.pct}%)</b>`:''}</td><td class="nowrap small">${suggestTier(r.m.pct)?'Tier '+suggestTier(r.m.pct):'—'}</td>
+    <td><select data-po="${r.id}|cur">${CSF_TIERS.map(([n,l])=>`<option value="${n}" ${r.o.cur===n?'selected':''}>${n} ${l}</option>`).join('')}</select></td>
+    <td><select data-po="${r.id}|tgt">${CSF_TIERS.map(([n,l])=>`<option value="${n}" ${r.o.tgt===n?'selected':''}>${n} ${l}</option>`).join('')}</select></td>
+    <td><select data-po="${r.id}|owner">${opt(USERS,r.o.owner)}</select></td><td><input data-po="${r.id}|notes" value="${esc(r.o.notes)}" style="width:100%;min-width:140px"></td></tr>`).join('')}</tbody></table></div></div>
+  <div class="card" style="margin-top:16px"><div class="card-head"><h2>Improvement roadmap</h2><button class="btn sm primary" id="raAdd">+ Add action</button></div><p class="sub">Actions to move each outcome from its current to its target tier.</p>
+  ${A.length?`<table class="t"><thead><tr><th>Outcome</th><th>Action</th><th>Owner</th><th>Due</th><th>Status</th></tr></thead><tbody>
+  ${A.map(a=>`<tr><td class="nowrap"><b>${a.outcome}</b></td><td>${esc(a.action)}</td><td><select data-ra="${a.id}|owner">${opt(USERS,a.owner)}</select></td><td class="nowrap ${a.status!=='Done'&&days(a.due)<0?'warn-text':''}"><input type="date" data-ra="${a.id}|due" value="${a.due}"></td>
+    <td><select data-ra="${a.id}|status">${opt(['Not started','In progress','Done'],a.status)}</select></td></tr>`).join('')}</tbody></table>`:'<div class="empty">No actions yet.</div>'}</div>`;
+}
+function programChart(rows){
+  const W=760, lw=96, top=26, rh=22, H=top+rows.length*rh+12, X=t=>lw+40+(t-1)*((W-lw-100)/3);
+  let s=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Program current and target tiers by outcome">`;
+  CSF_TIERS.forEach(([n,l])=>{ s+=`<line x1="${X(n)}" x2="${X(n)}" y1="${top-6}" y2="${H-8}" stroke="var(--grid)"/><text x="${X(n)}" y="14" text-anchor="middle">${n} ${l}</text>`; });
+  rows.forEach((r,i)=>{ const y=top+i*rh+rh/2, c=r.o.cur, t=r.o.tgt;
+    s+=`<g data-tip="${esc(`${r.id}: current ${tierName(c)}, target ${tierName(t)}\n${CSF_SUB[r.id]}`)}"><rect x="0" y="${y-rh/2}" width="${W}" height="${rh}" fill="transparent"/><text x="0" y="${y+4}" class="lbl">${r.id}</text>`+
+      (c!==t?`<line x1="${X(c)}" x2="${X(t)}" y1="${y}" y2="${y}" stroke="var(--text-3)" stroke-width="2"/>`:'')+
+      `<circle cx="${X(t)}" cy="${y}" r="6" fill="${SERIES_INH}" stroke="var(--surface)" stroke-width="2"/><circle cx="${X(c)}" cy="${y}" r="6" fill="${SERIES_RES}" stroke="var(--surface)" stroke-width="2"/></g>`; });
+  return s+'</svg>'+`<div class="legend"><span><span class="dot" style="background:${SERIES_RES}"></span>Current tier</span><span><span class="dot" style="background:${SERIES_INH}"></span>Target tier</span></div>`;
+}
+function roadmapForm(){
+  openModal(`<h2>Add roadmap action</h2><div class="form"><label>Outcome<select id="ra_o">${PROGRAM_OUTCOMES.map(id=>`<option>${id}</option>`).join('')}</select></label><label>Owner<select id="ra_w">${opt(USERS,DB.user)}</select></label>
+  <label class="full">Action *<input id="ra_a"></label><label>Due<input type="date" id="ra_d" value="${off(90)}"></label></div>
+  <div class="modal-foot"><button class="btn" onclick="closeModal()">Cancel</button><button class="btn primary" id="ra_ok">Add action</button></div>`);
+  $('#ra_o').onchange=()=>{ if(!fv('ra_a')) $('#ra_a').value=ACTION_HINT[fv('ra_o')]||''; }; $('#ra_a').value=ACTION_HINT[fv('ra_o')]||'';
+  $('#ra_ok').onclick=()=>{ if(!fv('ra_a')){ $('#ra_a').focus(); return; } DB.csf.program.actions.push({id:uid('R'),outcome:fv('ra_o'),action:fv('ra_a'),owner:fv('ra_w'),due:fv('ra_d')||off(90),status:'Not started'});
+    act(null,`Roadmap action added for ${fv('ra_o')}: ${fv('ra_a')}.`); save(); closeModal(); route(); };
+}
+function csfCoreHtml(){
+  const q=csfQ.trim().toLowerCase(), V=activeVendors();
+  const ach = id => V.filter(v=>{ const c=csfCurrent(v)[id]; return c&&c.level===2; }).length;
+  return `<div class="filters"><input type="search" id="coreQ" placeholder="Search outcomes, e.g. GV.SC or backups" value="${esc(csfQ)}"><span class="small muted">Text from NIST CSWP 29, The NIST Cybersecurity Framework (CSF) 2.0. <a href="${CSF_URL}" target="_blank" rel="noopener noreferrer">NIST CSF website</a></span></div>
+  ${CSF_FUNCS.map(([f,name,desc])=>{ const cats=CSF_CATS.filter(c=>c[0].startsWith(f+'.'));
+    const blocks=cats.map(c=>{ const subs=CSF_SUBS.filter(s=>s[0].startsWith(c[0]+'-')&&(!q||(s[0]+' '+s[1]+' '+c[1]).toLowerCase().includes(q))); if(!subs.length) return '';
+      return `<div class="section-title">${c[0]} · ${esc(c[1])}</div><p class="small muted" style="margin:-4px 0 6px">${esc(c[2])}</p>
+      <table class="t"><thead><tr><th>Outcome</th><th>Description</th><th>Controls in this app</th><th>Questionnaire</th><th>Vendors achieving</th></tr></thead><tbody>${subs.map(s=>`<tr><td class="nowrap"><b>${s[0]}</b></td><td class="small">${esc(s[1])}</td><td class="small">${csfCtrls(s[0]).join(', ')||'—'}</td><td class="small">${csfQs(s[0]).join(', ')||'—'}</td><td>${(csfCtrls(s[0]).length||csfQs(s[0]).length)?ach(s[0]):'—'}</td></tr>`).join('')}</tbody></table>`; }).join('');
+    return blocks?`<div class="card" style="margin-top:14px"><h2>${name} (${f})</h2><p class="sub">${esc(desc)}</p>${blocks}</div>`:''; }).join('')||'<div class="empty">No outcomes match.</div>'}`;
+}
+
+/* ---------- CSF wiring: dashboard card, My Work items, PDFs ---------- */
+function renderDashboard(m){
+  renderDashboardV3(m);
+  const V=activeVendors().map(norm), rows=V.map(v=>{ const cur=csfCurrent(v); return {v,fs:csfFunctionScores(cur),t:csfTier(v)}; });
+  const avg=CSF_FUNCS.map(([f],i)=>{ const xs=rows.map(r=>r.fs[i].score).filter(x=>x!=null); return {f,score:xs.length?Math.round(xs.reduce((a,b)=>a+b,0)/xs.length):null}; });
+  const P=DB.csf.program, po=PROGRAM_OUTCOMES.map(id=>P.outcomes[id]), avgC=(po.reduce((a,o)=>a+o.cur,0)/po.length).toFixed(1), avgT=(po.reduce((a,o)=>a+o.tgt,0)/po.length).toFixed(1);
+  const low=rows.filter(r=>r.t.tier&&r.t.tier<=2&&['Critical','High'].includes(r.v.tier));
+  const html=`<div class="card" style="margin-top:16px"><div class="card-head"><h2>NIST CSF 2.0</h2><a class="small view-all" ${go(()=>{csfTab='portfolio';nav('#csf');})}>Open CSF view →</a></div>
+    <p class="sub">Vendor posture by CSF function, and our own supply chain risk program (GV.SC) against its target.</p>
+    <div class="grid g-3" style="gap:20px">
+      <div><div class="section-title" style="margin-top:0">Average vendor score by function</div>${hbar(avg.filter(a=>a.score!=null).map(a=>({label:CSF_FN[a.f][1],value:a.score??0,color:scoreColor(a.score),tip:`${CSF_FN[a.f][1]}: ${a.score??'—'}% average`,go:go(()=>{csfTab='portfolio';nav('#csf');})})),{title:'Average CSF function score',labelW:80})}</div>
+      <div><div class="section-title" style="margin-top:0">Program self-assessment (C-SCRM)</div>
+        <div class="kpi click" ${go(()=>{csfTab='program';nav('#csf');})}><div class="value">${avgC} <span class="muted" style="font-size:16px">→ ${avgT}</span></div><div class="note">average current → target tier across ${po.length} outcomes</div></div>
+        <div class="health" style="margin-top:10px"><span class="pill">${dot('var(--s-warn)')}Outcomes below target</span><span class="v">${po.filter(o=>o.cur<o.tgt).length}</span>
+        <span class="pill">${dot('var(--accent)')}Roadmap actions open</span><span class="v">${P.actions.filter(a=>a.status!=='Done').length}</span></div></div>
+      <div><div class="section-title" style="margin-top:0">Critical and High vendors at Tier 1–2</div>
+        ${low.length?`<table class="t"><tbody>${low.map(r=>`<tr class="click" onclick="libTab='csf';location.hash='#library-${r.v.id}'"><td><b>${esc(r.v.name)}</b><div class="small muted">${esc(r.v.tier)} tier</div></td><td class="nowrap small">${tierName(r.t.tier)}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">None.</div>'}</div>
+    </div></div>`;
+  const cards=[...m.querySelectorAll('.card')], kri=cards.find(c=>{const h=c.querySelector('h2');return h&&h.textContent==='Risk appetite';});
+  if(kri) kri.insertAdjacentHTML('afterend',html);
+}
+function workItems(user){
+  const items=workItemsBase(user);
+  if(DB.csf) DB.csf.program.actions.filter(a=>a.owner===user&&a.status!=='Done'&&days(a.due)<=30).forEach(a=>items.push({v:{id:'',name:'TPRM program (CSF 2.0)',tier:''},due:a.due,type:'Roadmap',what:`${a.outcome}: ${a.action}`,tab:'',js:"csfTab='program';location.hash='#csf'"}));
+  return items.sort((a,b)=>a.due.localeCompare(b.due));
+}
+function csfPdfSection(heading,table,L,CW){
+  const V=activeVendors().map(norm), rows=V.map(v=>{ const cur=csfCurrent(v); return {v,fs:csfFunctionScores(cur),t:csfTier(v)}; });
+  heading('NIST CSF 2.0');
+  table([{h:'Function',w:.3},{h:'Average vendor score',w:.25,align:'right'},{h:'Vendors with evidence',w:.22,align:'right'},{h:'Vendors under 50%',w:.23,align:'right'}],
+    CSF_FUNCS.map(([f,name],i)=>{ const xs=rows.map(r=>r.fs[i].score).filter(x=>x!=null); const a=xs.length?Math.round(xs.reduce((p,q)=>p+q,0)/xs.length):null; return [{t:name,dot:scoreColor(a)},a==null?'—':a+'%',String(xs.length),String(xs.filter(x=>x<50).length)]; }),L,CW*0.75);
+  const P=DB.csf.program;
+  table([{h:'Program outcome (C-SCRM)',w:.18},{h:'Evidence from the app',w:.5},{h:'Current',w:.1,align:'right'},{h:'Target',w:.1,align:'right'},{h:'Gap',w:.12}],
+    PROGRAM_OUTCOMES.map(id=>{ const o=P.outcomes[id]; return [{t:id,bold:true},progMetric(id).text,'Tier '+o.cur,'Tier '+o.tgt,o.cur<o.tgt?{t:'Below target',color:'#c0392b'}:'Met']; }),L,CW,{size:7.6});
 }
 
 /* ===================== boot ===================== */
